@@ -94,3 +94,37 @@ def test_sonilo_saves_every_take_once_as_m4a(tmp_path):
     _, _, files = run(tmp_path, {"endpoint": "sonilo/v1.1/text-to-music"}, reply)
     assert sorted(f.read_bytes() for f in files) == [M4A + b"\x01", M4A + b"\x02"]
     assert {f.suffix for f in files} == {".m4a"}
+
+
+SFX = [d for d in (tomllib.loads(p.read_text()) for p in AUD.glob("*.toml"))
+       if "makes sound effects from" in d["description"]]
+
+
+def test_sound_effect_tomls_are_aud_and_words_go_to_text_or_prompt():
+    assert len(SFX) == 9
+    for d in SFX:
+        assert (d["category"], d["platform"]) == ("AUD", "fal")
+        words = "text" if "elevenlabs" in d["endpoint"] else "prompt"
+        assert d.get("general", {}).get("prompt_param", "prompt") == words
+        assert words not in d["params"]
+
+
+@pytest.mark.parametrize("concurrency", [1, 2])
+def test_mirelo_saves_every_take_and_nothing_else(tmp_path, concurrency):
+    takes = []
+    for n in (1, 2):
+        (tmp_path / f"t{n}.wav").write_bytes(WAV + bytes([n]))
+        takes.append({"url": (tmp_path / f"t{n}.wav").as_uri(), "content_type": "audio/wav"})
+    reply = {"audio": takes, "seeds": [11, 12], "model": "sfx-2.0"}
+    _, _, files = run(tmp_path, {"endpoint": "mirelo-ai/sfx2.0/text-to-audio"}, reply, concurrency)
+    assert sorted(f.read_bytes() for f in files) == [WAV + b"\x01", WAV + b"\x02"]
+    assert {f.suffix for f in files} == {".wav"}
+
+
+@pytest.mark.parametrize("name", ["a.flac", "a"])
+def test_octet_stream_flac_is_saved_as_flac(tmp_path, name):
+    flac = b"fLaC\x00\x00\x00\x22" + b"\x00" * 20
+    (tmp_path / name).write_bytes(flac)
+    reply = {"audio": {"url": (tmp_path / name).as_uri(), "content_type": "application/octet-stream"}}
+    _, _, files = run(tmp_path, {"endpoint": "fal-ai/mmaudio-v2/text-to-audio"}, reply)
+    assert [(f.suffix, f.read_bytes()) for f in files] == [(".flac", flac)]

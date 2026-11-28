@@ -1,0 +1,69 @@
+id = "fal-ai-elevenlabs-sound-effects-v2"
+label = "ElevenLabs Sound Effects v2"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/elevenlabs/sound-effects/v2"
+description = "ElevenLabs Sound Effects v2 on fal \u2014 makes sound effects from the Markdown file\u2019s words (line 1 onward) and saves the sound file."
+
+[general]
+prompt_param = "text"
+
+[params.prompt_influence]
+label = "Prompt Influence"
+type = "number"
+default = 0.3
+optional = true
+min = 0
+max = 1
+description = "How closely to follow the prompt (0-1). Higher values mean less variation."
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+default = "mp3_44100_128"
+optional = true
+options = [
+  { value = "mp3_22050_32", label = "mp3_22050_32" },
+  { value = "mp3_44100_32", label = "mp3_44100_32" },
+  { value = "mp3_44100_64", label = "mp3_44100_64" },
+  { value = "mp3_44100_96", label = "mp3_44100_96" },
+  { value = "mp3_44100_128", label = "mp3_44100_128" },
+  { value = "mp3_44100_192", label = "mp3_44100_192" },
+  { value = "pcm_8000", label = "pcm_8000" },
+  { value = "pcm_16000", label = "pcm_16000" },
+  { value = "pcm_22050", label = "pcm_22050" },
+  { value = "pcm_24000", label = "pcm_24000" },
+  { value = "pcm_44100", label = "pcm_44100" },
+  { value = "pcm_48000", label = "pcm_48000" },
+  { value = "ulaw_8000", label = "ulaw_8000" },
+  { value = "alaw_8000", label = "alaw_8000" },
+  { value = "opus_48000_32", label = "opus_48000_32" },
+  { value = "opus_48000_64", label = "opus_48000_64" },
+  { value = "opus_48000_96", label = "opus_48000_96" },
+  { value = "opus_48000_128", label = "opus_48000_128" },
+  { value = "opus_48000_192", label = "opus_48000_192" },
+]
+description = "Output format of the generated audio. Formatted as codec_sample_rate_bitrate."
+
+[params.loop]
+label = "Loop"
+type = "boolean"
+default = false
+optional = true
+description = "Whether to create a sound effect that loops smoothly."
+
+[params.duration_seconds]
+label = "Duration Seconds"
+type = "number"
+optional = true
+min = 0.5
+max = 22
+description = "Duration in seconds (0.5-22). If None, optimal duration will be determined from prompt."
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Check input content for safety. Disabling requires account authorization."

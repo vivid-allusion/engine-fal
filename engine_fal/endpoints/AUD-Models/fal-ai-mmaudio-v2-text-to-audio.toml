@@ -1,0 +1,55 @@
+id = "fal-ai-mmaudio-v2-text-to-audio"
+label = "MMAudio v2"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/mmaudio-v2/text-to-audio"
+description = "MMAudio v2 on fal \u2014 makes sound effects from the Markdown file\u2019s words (line 1 onward) and saves the sound file."
+
+[params.cfg_strength]
+label = "Cfg Strength"
+type = "number"
+default = 4.5
+optional = true
+min = 0
+max = 20
+description = "The strength of Classifier Free Guidance."
+
+[params.num_steps]
+label = "Num Steps"
+type = "integer"
+default = 25
+optional = true
+min = 4
+max = 50
+description = "The number of steps to generate the audio for."
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true
+min = 0
+max = 65535
+description = "The seed for the random number generator"
+
+[params.negative_prompt]
+label = "Negative Prompt"
+type = "text"
+default = ""
+optional = true
+description = "The negative prompt to generate the audio for."
+
+[params.mask_away_clip]
+label = "Mask Away Clip"
+type = "boolean"
+default = false
+optional = true
+description = "Whether to mask away the clip."
+
+[params.duration]
+label = "Duration"
+type = "number"
+default = 8
+optional = true
+min = 1
+max = 30
+description = "The duration of the audio to generate."

@@ -167,11 +167,10 @@ class FalOutputHandler:
                 return [result["model_mesh"]["url"]]
             if media_type == "audio":
                 # Sonilo's "audio" is its first take again, so "audios" wins.
-                if isinstance(result.get("audios"), list) and result["audios"]:
-                    return result["audios"]
-                for key in ("audio", "audio_file"):
-                    if isinstance(result.get(key), dict):
-                        return [result[key]]
+                for key in ("audios", "audio", "audio_file"):
+                    takes = result.get(key)
+                    if takes:
+                        return takes if isinstance(takes, list) else [takes]
             if "images" in result:
                 return [img["url"] for img in result["images"]]
             if "image" in result:

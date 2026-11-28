@@ -1,0 +1,48 @@
+id = "fal-ai-stable-audio"
+label = "Stable Audio Open"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/stable-audio"
+description = "Stable Audio Open on fal \u2014 makes sound effects from the Markdown file\u2019s words (line 1 onward) and saves the sound file."
+
+[params.steps]
+label = "Steps"
+type = "integer"
+default = 100
+optional = true
+min = 2
+max = 1000
+description = "The number of steps to denoise the audio for"
+
+[params.seconds_start]
+label = "Seconds Start"
+type = "integer"
+default = 0
+optional = true
+min = 0
+max = 47
+description = "The start point of the audio clip to generate"
+
+[params.seconds_total]
+label = "Seconds Total"
+type = "integer"
+default = 30
+optional = true
+min = 0
+max = 47
+description = "The duration of the audio clip to generate"
+
+[params.sync_mode]
+label = "Sync Mode"
+type = "boolean"
+default = false
+optional = true
+description = "If `True`, the media will be returned as a data URI and the output data won't be available in the request history."
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Authorized callers may set false to request relaxed screening."

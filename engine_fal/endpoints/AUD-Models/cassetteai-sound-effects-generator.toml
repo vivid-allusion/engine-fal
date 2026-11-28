@@ -1,0 +1,13 @@
+id = "cassetteai-sound-effects-generator"
+label = "CassetteAI Sound Effects Generator"
+category = "AUD"
+platform = "fal"
+endpoint = "cassetteai/sound-effects-generator"
+description = "CassetteAI Sound Effects Generator on fal \u2014 makes sound effects from the Markdown file\u2019s words (line 1 onward) and saves the sound file."
+
+[params.duration]
+label = "Duration"
+type = "integer"
+min = 1
+max = 30
+description = "The duration of the generated SFX in seconds."

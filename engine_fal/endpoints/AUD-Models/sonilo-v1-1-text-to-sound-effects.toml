@@ -1,0 +1,28 @@
+id = "sonilo-v1-1-text-to-sound-effects"
+label = "Sonilo v1.1 Text to Sound Effects"
+category = "AUD"
+platform = "fal"
+endpoint = "sonilo/v1.1/text-to-sound-effects"
+description = "Sonilo v1.1 Text to Sound Effects on fal \u2014 makes sound effects from the Markdown file\u2019s words (line 1 onward) and saves the sound file."
+
+[params.duration]
+label = "Duration"
+type = "number"
+default = 8
+optional = true
+min = 0.5
+max = 180
+description = "How long the audio should be, in seconds (0.5 to 180)."
+
+[params.audio_format]
+label = "Audio Format"
+type = "select"
+default = "aac"
+optional = true
+options = [
+  { value = "wav", label = "wav" },
+  { value = "mp3", label = "mp3" },
+  { value = "aac", label = "aac" },
+  { value = "flac", label = "flac" },
+]
+description = "Audio file format: aac (default), mp3, wav, or flac."
