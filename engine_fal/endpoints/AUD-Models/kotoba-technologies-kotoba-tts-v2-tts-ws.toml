@@ -1,0 +1,28 @@
+id = "kotoba-technologies-kotoba-tts-v2-tts-ws"
+label = "Kotoba Text-to-Speech"
+category = "AUD"
+platform = "fal"
+endpoint = "kotoba-technologies/kotoba-tts/v2/tts/ws"
+description = "Kotoba Text-to-Speech on fal \u2014 speaks the Markdown file\u2019s words (line 1 onward) aloud and saves the sound file."
+
+[general]
+prompt_param = "text"
+
+[params.language]
+label = "Language"
+type = "select"
+default = "ja"
+options = [
+  { value = "ja", label = "ja" },
+]
+description = "Language of the text."
+
+[params.speaker_id]
+label = "Speaker Id"
+type = "select"
+default = "male-01"
+options = [
+  { value = "male-01", label = "male-01" },
+  { value = "female-01", label = "female-01" },
+]
+description = "Voice."

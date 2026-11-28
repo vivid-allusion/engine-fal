@@ -1,0 +1,52 @@
+id = "fal-ai-orpheus-tts"
+label = "Orpheus TTS"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/orpheus-tts"
+description = "Orpheus TTS on fal \u2014 speaks the Markdown file\u2019s words (line 1 onward) aloud and saves the sound file."
+
+[general]
+prompt_param = "text"
+
+[params.repetition_penalty]
+label = "Repetition Penalty"
+type = "number"
+default = 1.2
+optional = true
+min = 1.1
+max = 2
+description = "Repetition penalty (>= 1.1 required for stable generations)."
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.7
+optional = true
+min = 0
+max = 2
+description = "Temperature for generation (higher = more creative)."
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Authorized callers may set false to request relaxed screening."
+
+[params.voice]
+label = "Voice"
+type = "select"
+default = "tara"
+optional = true
+options = [
+  { value = "tara", label = "tara" },
+  { value = "leah", label = "leah" },
+  { value = "jess", label = "jess" },
+  { value = "leo", label = "leo" },
+  { value = "dan", label = "dan" },
+  { value = "mia", label = "mia" },
+  { value = "zac", label = "zac" },
+  { value = "zoe", label = "zoe" },
+]
+description = "Voice ID for the desired voice."

@@ -1,0 +1,91 @@
+id = "alibaba-qwen-audio-3-tts"
+label = "Qwen Audio 3.0 TTS (Flash)"
+category = "AUD"
+platform = "fal"
+endpoint = "alibaba/qwen-audio-3-tts"
+description = "Qwen Audio 3.0 TTS (Flash) on fal \u2014 speaks the Markdown file\u2019s words (line 1 onward) aloud and saves the sound file."
+
+[general]
+prompt_param = "text"
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Authorized callers may set false to request relaxed screening."
+
+[params.language]
+label = "Language"
+type = "select"
+default = "Auto"
+optional = true
+options = [
+  { value = "Auto", label = "Auto" },
+  { value = "Chinese", label = "Chinese" },
+  { value = "English", label = "English" },
+  { value = "Spanish", label = "Spanish" },
+  { value = "Russian", label = "Russian" },
+  { value = "Italian", label = "Italian" },
+  { value = "French", label = "French" },
+  { value = "Korean", label = "Korean" },
+  { value = "Japanese", label = "Japanese" },
+  { value = "German", label = "German" },
+  { value = "Portuguese", label = "Portuguese" },
+]
+description = "Language of the input text. `Auto` lets the model detect it; setting it explicitly improves pronunciation and intonation."
+
+[params.voice]
+label = "Voice"
+type = "select"
+default = "Cherry"
+optional = true
+options = [
+  { value = "Cherry", label = "Cherry" },
+  { value = "Serena", label = "Serena" },
+  { value = "Ethan", label = "Ethan" },
+  { value = "Chelsie", label = "Chelsie" },
+  { value = "Momo", label = "Momo" },
+  { value = "Vivian", label = "Vivian" },
+  { value = "Moon", label = "Moon" },
+  { value = "Maia", label = "Maia" },
+  { value = "Kai", label = "Kai" },
+  { value = "Nofish", label = "Nofish" },
+  { value = "Bella", label = "Bella" },
+  { value = "Jennifer", label = "Jennifer" },
+  { value = "Ryan", label = "Ryan" },
+  { value = "Katerina", label = "Katerina" },
+  { value = "Aiden", label = "Aiden" },
+  { value = "Mia", label = "Mia" },
+  { value = "Mochi", label = "Mochi" },
+  { value = "Bellona", label = "Bellona" },
+  { value = "Vincent", label = "Vincent" },
+  { value = "Bunny", label = "Bunny" },
+  { value = "Neil", label = "Neil" },
+  { value = "Elias", label = "Elias" },
+  { value = "Arthur", label = "Arthur" },
+  { value = "Nini", label = "Nini" },
+  { value = "Seren", label = "Seren" },
+  { value = "Pip", label = "Pip" },
+  { value = "Stella", label = "Stella" },
+  { value = "Bodega", label = "Bodega" },
+  { value = "Sonrisa", label = "Sonrisa" },
+  { value = "Alek", label = "Alek" },
+  { value = "Dolce", label = "Dolce" },
+  { value = "Sohee", label = "Sohee" },
+  { value = "Lenn", label = "Lenn" },
+  { value = "Emilien", label = "Emilien" },
+  { value = "Andre", label = "Andre" },
+  { value = "Jada", label = "Jada" },
+  { value = "Dylan", label = "Dylan" },
+  { value = "Li", label = "Li" },
+  { value = "Marcus", label = "Marcus" },
+  { value = "Roy", label = "Roy" },
+  { value = "Peter", label = "Peter" },
+  { value = "Sunny", label = "Sunny" },
+  { value = "Eric", label = "Eric" },
+  { value = "Rocky", label = "Rocky" },
+  { value = "Kiki", label = "Kiki" },
+]
+description = "The voice used for speech synthesis. See the [Qwen-TTS voice list](https://www.alibabacloud.com/help/en/model-studio/qwen-tts-voice-list) for each voice's language and dialect coverage."

@@ -1,0 +1,104 @@
+id = "elevenlabs-tts-eleven-v4"
+label = "Eleven v4"
+category = "AUD"
+platform = "fal"
+endpoint = "elevenlabs/tts/eleven-v4"
+description = "Eleven v4 on fal \u2014 speaks the Markdown file\u2019s words (line 1 onward) aloud and saves the sound file."
+
+[general]
+prompt_param = "text"
+
+[params.stability]
+label = "Stability"
+type = "number"
+default = 0.5
+optional = true
+min = 0
+max = 1
+description = "Voice stability. Lower values allow more expressive delivery; higher values make delivery more consistent."
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Check input content for safety. Disabling requires account authorization."
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+default = "mp3_44100_128"
+optional = true
+options = [
+  { value = "mp3_22050_32", label = "mp3_22050_32" },
+  { value = "mp3_44100_32", label = "mp3_44100_32" },
+  { value = "mp3_44100_64", label = "mp3_44100_64" },
+  { value = "mp3_44100_96", label = "mp3_44100_96" },
+  { value = "mp3_44100_128", label = "mp3_44100_128" },
+  { value = "mp3_44100_192", label = "mp3_44100_192" },
+  { value = "pcm_8000", label = "pcm_8000" },
+  { value = "pcm_16000", label = "pcm_16000" },
+  { value = "pcm_22050", label = "pcm_22050" },
+  { value = "pcm_24000", label = "pcm_24000" },
+  { value = "pcm_44100", label = "pcm_44100" },
+  { value = "pcm_48000", label = "pcm_48000" },
+  { value = "ulaw_8000", label = "ulaw_8000" },
+  { value = "alaw_8000", label = "alaw_8000" },
+  { value = "opus_48000_32", label = "opus_48000_32" },
+  { value = "opus_48000_64", label = "opus_48000_64" },
+  { value = "opus_48000_96", label = "opus_48000_96" },
+  { value = "opus_48000_128", label = "opus_48000_128" },
+  { value = "opus_48000_192", label = "opus_48000_192" },
+]
+description = "Output format of the generated audio. Formatted as codec_sample_rate_bitrate."
+
+[params.language_code]
+label = "Language Code"
+type = "text"
+optional = true
+description = "Language code (ISO 639-1) for speech generation and text normalization."
+
+[params.apply_text_normalization]
+label = "Apply Text Normalization"
+type = "select"
+default = "auto"
+optional = true
+options = [
+  { value = "auto", label = "auto" },
+  { value = "on", label = "on" },
+  { value = "off", label = "off" },
+]
+description = "Whether to normalize text such as numbers and dates before generation."
+
+[params.similarity_boost]
+label = "Similarity Boost"
+type = "number"
+default = 0.75
+optional = true
+min = 0
+max = 1
+description = "How closely the output follows the reference voice. Higher values increase similarity but may reduce naturalness."
+
+[params.timestamps]
+label = "Timestamps"
+type = "boolean"
+default = false
+optional = true
+description = "Whether to return character-level timing information with the generated audio."
+
+[params.voice]
+label = "Voice"
+type = "text"
+default = "Rachel"
+optional = true
+description = "The voice to use for speech generation"
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true
+hidden = true
+min = 0
+max = 4294967295
+description = "Seed for best-effort reproducibility. Identical output is not guaranteed."

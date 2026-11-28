@@ -1,0 +1,41 @@
+id = "fal-ai-index-tts-2-text-to-speech"
+label = "Index TTS 2.0"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/index-tts-2/text-to-speech"
+description = "Index TTS 2.0 on fal \u2014 speaks the Markdown file\u2019s words (line 1 onward) aloud and saves the sound file."
+
+# UNRENDERABLE: emotional_strengths
+[general]
+image_url_param = "audio_url"
+slots = ["emotional_audio_url"]
+
+[params.emotion_prompt]
+label = "Emotion Prompt"
+type = "text"
+optional = true
+description = "The emotional prompt to influence the emotional style. Must be used together with should_use_prompt_for_emotion."
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Authorized callers may set false to request relaxed screening."
+
+[params.strength]
+label = "Strength"
+type = "number"
+default = 1
+optional = true
+min = 0
+max = 1
+description = "The strength of the emotional style transfer. Higher values result in stronger emotional influence."
+
+[params.should_use_prompt_for_emotion]
+label = "Should Use Prompt For Emotion"
+type = "boolean"
+default = false
+optional = true
+description = "Whether to use the `prompt` to calculate emotional strengths, if enabled it will overwrite the `emotional_strengths` values. If `emotion_prompt` is provided, it will be used to instead of `prompt` to extract the emotional style."

@@ -1,0 +1,142 @@
+id = "fal-ai-qwen-3-tts-text-to-speech-0_6b"
+label = "Qwen 3 TTS - Text to Speech [0.6B]"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/qwen-3-tts/text-to-speech/0.6b"
+description = "Qwen 3 TTS - Text to Speech [0.6B] on fal \u2014 speaks the Markdown file\u2019s words (line 1 onward) aloud and saves the sound file."
+
+[general]
+prompt_param = "text"
+slots = ["speaker_voice_embedding_file_url"]
+
+[params.reference_text]
+label = "Reference Text"
+type = "text"
+optional = true
+description = "Optional reference text that was used when creating the speaker embedding. Providing this can improve synthesis quality when using a cloned voice."
+
+[params.subtalker_dosample]
+label = "Subtalker Dosample"
+type = "boolean"
+default = true
+optional = true
+description = "Sampling switch for the sub-talker."
+
+[params.prompt]
+label = "Prompt"
+type = "text"
+optional = true
+description = "Optional prompt to guide the style of the generated speech. This prompt will be ignored if a speaker embedding is provided."
+
+[params.language]
+label = "Language"
+type = "select"
+default = "Auto"
+optional = true
+options = [
+  { value = "Auto", label = "Auto" },
+  { value = "English", label = "English" },
+  { value = "Chinese", label = "Chinese" },
+  { value = "Spanish", label = "Spanish" },
+  { value = "French", label = "French" },
+  { value = "German", label = "German" },
+  { value = "Italian", label = "Italian" },
+  { value = "Japanese", label = "Japanese" },
+  { value = "Korean", label = "Korean" },
+  { value = "Portuguese", label = "Portuguese" },
+  { value = "Russian", label = "Russian" },
+]
+description = "The language of the voice."
+
+[params.top_p]
+label = "Top P"
+type = "number"
+default = 1
+optional = true
+min = 0
+max = 1
+description = "Top-p sampling parameter."
+
+[params.max_new_tokens]
+label = "Max New Tokens"
+type = "integer"
+default = 200
+optional = true
+min = 1
+max = 8192
+description = "Maximum number of new codec tokens to generate."
+
+[params.top_k]
+label = "Top K"
+type = "integer"
+default = 50
+optional = true
+min = 0
+description = "Top-k sampling parameter."
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Authorized callers may set false to request relaxed screening."
+
+[params.subtalker_top_k]
+label = "Subtalker Top K"
+type = "integer"
+default = 50
+optional = true
+min = 0
+description = "Top-k for sub-talker sampling."
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.9
+optional = true
+max = 1
+description = "Sampling temperature; higher => more random."
+
+[params.voice]
+label = "Voice"
+type = "select"
+optional = true
+options = [
+  { value = "Vivian", label = "Vivian" },
+  { value = "Serena", label = "Serena" },
+  { value = "Uncle_Fu", label = "Uncle_Fu" },
+  { value = "Dylan", label = "Dylan" },
+  { value = "Eric", label = "Eric" },
+  { value = "Ryan", label = "Ryan" },
+  { value = "Aiden", label = "Aiden" },
+  { value = "Ono_Anna", label = "Ono_Anna" },
+  { value = "Sohee", label = "Sohee" },
+]
+description = "The voice to be used for speech synthesis, will be ignored if a speaker embedding is provided. Check out the **[documentation](https://github.com/QwenLM/Qwen3-TTS/tree/main?tab=readme-ov-file#custom-voice-generate)** for each voice's details and which language they primarily support."
+
+[params.repetition_penalty]
+label = "Repetition Penalty"
+type = "number"
+default = 1.05
+optional = true
+min = 0
+description = "Penalty to reduce repeated tokens/codes."
+
+[params.subtalker_top_p]
+label = "Subtalker Top P"
+type = "number"
+default = 1
+optional = true
+min = 0
+max = 1
+description = "Top-p for sub-talker sampling."
+
+[params.subtalker_temperature]
+label = "Subtalker Temperature"
+type = "number"
+default = 0.9
+optional = true
+min = 0
+max = 1
+description = "Temperature for sub-talker sampling."

@@ -1,0 +1,23 @@
+id = "fal-ai-minimax-voice-design"
+label = "MiniMax Voice Design"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/minimax/voice-design"
+description = "MiniMax Voice Design on fal \u2014 speaks the Markdown file\u2019s words (line 1 onward) aloud and saves the sound file."
+
+[general]
+prompt_param = "preview_text"
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Authorized callers may set false to request relaxed screening."
+
+[params.prompt]
+label = "Prompt"
+type = "text"
+default = "A warm, calm narrator voice with a gentle pace and clear diction."
+description = "Voice description prompt for generating a personalized voice"

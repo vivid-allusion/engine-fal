@@ -1,0 +1,51 @@
+id = "fal-ai-chatterbox-text-to-speech"
+label = "Chatterbox \u00b7 fal-ai/chatterbox/text-to-speech"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/chatterbox/text-to-speech"
+description = "Chatterbox \u00b7 fal-ai/chatterbox/text-to-speech on fal \u2014 speaks the Markdown file\u2019s words (line 1 onward) aloud and saves the sound file."
+
+[general]
+prompt_param = "text"
+slots = ["audio_url"]
+
+[params.exaggeration]
+label = "Exaggeration"
+type = "number"
+default = 0.25
+optional = true
+min = 0
+max = 1
+description = "Exaggeration factor for the generated speech (0.0 = no exaggeration, 1.0 = maximum exaggeration)."
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Check input content for safety. Disabling requires account authorization."
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true
+hidden = true
+description = "Useful to control the reproducibility of the generated audio. Assuming all other properties didn't change, a fixed seed should always generate the exact same audio file. Set to 0 for random seed.."
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.7
+optional = true
+min = 0.05
+max = 2
+description = "Temperature for generation (higher = more creative)."
+
+[params.cfg]
+label = "Cfg"
+type = "number"
+default = 0.5
+optional = true
+min = 0.1
+max = 1

@@ -1,0 +1,53 @@
+id = "fal-ai-minimax-voice-clone"
+label = "MiniMax Voice Cloning"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/minimax/voice-clone"
+description = "MiniMax Voice Cloning on fal \u2014 speaks the Markdown file\u2019s words (line 1 onward) aloud and saves the sound file."
+
+[general]
+prompt_param = "text"
+image_url_param = "audio_url"
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Authorized callers may set false to request relaxed screening."
+
+[params.noise_reduction]
+label = "Noise Reduction"
+type = "boolean"
+default = false
+optional = true
+description = "Enable noise reduction for the cloned voice"
+
+[params.need_volume_normalization]
+label = "Need Volume Normalization"
+type = "boolean"
+default = false
+optional = true
+description = "Enable volume normalization for the cloned voice"
+
+[params.model]
+label = "Model"
+type = "select"
+default = "speech-02-hd"
+optional = true
+options = [
+  { value = "speech-02-hd", label = "speech-02-hd" },
+  { value = "speech-02-turbo", label = "speech-02-turbo" },
+  { value = "speech-01-hd", label = "speech-01-hd" },
+  { value = "speech-01-turbo", label = "speech-01-turbo" },
+]
+description = "TTS model to use for preview. Options: speech-02-hd, speech-02-turbo, speech-01-hd, speech-01-turbo"
+
+[params.accuracy]
+label = "Accuracy"
+type = "number"
+optional = true
+min = 0
+max = 1
+description = "Text validation accuracy threshold (0-1)"

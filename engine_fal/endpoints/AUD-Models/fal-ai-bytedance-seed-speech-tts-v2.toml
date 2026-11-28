@@ -1,0 +1,137 @@
+id = "fal-ai-bytedance-seed-speech-tts-v2"
+label = "Bytedance Seed Speech Text to Speech"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/bytedance/seed-speech/tts/v2"
+description = "Bytedance Seed Speech Text to Speech on fal \u2014 speaks the Markdown file\u2019s words (line 1 onward) aloud and saves the sound file."
+
+[general]
+prompt_param = "text"
+
+[params.pitch]
+label = "Pitch"
+type = "integer"
+default = 0
+optional = true
+min = -12
+max = 12
+description = "Voice pitch shift in semitones. 0 is normal pitch, -12 lowers by one octave, 12 raises by one octave."
+
+[params.voice_instruction]
+label = "Voice Instruction"
+type = "text"
+optional = true
+description = "Optional natural-language instruction that steers the delivery (tone, emotion, pace, volume), e.g. 'Speak in a cheerful tone' or 'Could you speak a bit slower?'. It is not spoken aloud and does not affect billing."
+
+[params.volume]
+label = "Volume"
+type = "number"
+default = 1
+optional = true
+min = 0.5
+max = 2
+description = "Volume. 1.0 is normal volume, 0.5 is half, 2.0 is double."
+
+[params.sample_rate]
+label = "Sample Rate"
+type = "select"
+default = "24000"
+optional = true
+options = [
+  { value = "8000", label = "8000" },
+  { value = "16000", label = "16000" },
+  { value = "22050", label = "22050" },
+  { value = "24000", label = "24000" },
+  { value = "32000", label = "32000" },
+  { value = "44100", label = "44100" },
+  { value = "48000", label = "48000" },
+]
+description = "Sample rate of the output audio in Hz."
+
+[params.speed]
+label = "Speed"
+type = "number"
+default = 1
+optional = true
+min = 0.5
+max = 2
+description = "Speech speed. 1.0 is normal speed, 0.5 is half speed, 2.0 is double speed."
+
+[params.language]
+label = "Language"
+type = "select"
+optional = true
+options = [
+  { value = "zh", label = "zh" },
+  { value = "en", label = "en" },
+  { value = "ja", label = "ja" },
+  { value = "es-mx", label = "es-mx" },
+  { value = "id", label = "id" },
+  { value = "pt-br", label = "pt-br" },
+  { value = "ko", label = "ko" },
+  { value = "it", label = "it" },
+  { value = "de", label = "de" },
+  { value = "fr", label = "fr" },
+]
+description = "Force the text to be read as a single language, disabling automatic language detection. Leave unset for automatic detection (including seamless Chinese/English mixing on bilingual voices). Codes: zh (Chinese), en (English), ja (Japanese), es-mx (Mexican Spanish), id (Indonesian), pt-br (Brazilian Portuguese), ko (Korean), it (Italian), de (German), fr (French)."
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+default = "mp3"
+optional = true
+options = [
+  { value = "mp3", label = "mp3" },
+  { value = "opus", label = "opus" },
+]
+description = "Output audio format. 'mp3' returns MP3 audio; 'opus' returns Opus audio in an Ogg container."
+
+[params.voice]
+label = "Voice"
+type = "select"
+default = "stokie_en"
+optional = true
+options = [
+  { value = "vivi_mixed_en_zh_ja_es_id", label = "vivi_mixed_en_zh_ja_es_id" },
+  { value = "mindy_en_es_id_pt_zh", label = "mindy_en_es_id_pt_zh" },
+  { value = "stokie_en", label = "stokie_en" },
+  { value = "dacey_en", label = "dacey_en" },
+  { value = "tim_en", label = "tim_en" },
+  { value = "kian_en_zh", label = "kian_en_zh" },
+  { value = "cedric_en_zh", label = "cedric_en_zh" },
+  { value = "sophie_en_zh", label = "sophie_en_zh" },
+  { value = "jean_en_zh", label = "jean_en_zh" },
+  { value = "magnus_en_zh", label = "magnus_en_zh" },
+  { value = "mabel_en_zh", label = "mabel_en_zh" },
+  { value = "nadia_en_zh", label = "nadia_en_zh" },
+  { value = "opal_en_zh", label = "opal_en_zh" },
+  { value = "pearl_en_zh", label = "pearl_en_zh" },
+  { value = "quentin_en_zh", label = "quentin_en_zh" },
+  { value = "vienna_mixed_en_zh", label = "vienna_mixed_en_zh" },
+  { value = "alina_mixed_en_zh", label = "alina_mixed_en_zh" },
+  { value = "corinne_mixed_en_zh", label = "corinne_mixed_en_zh" },
+  { value = "esther_mixed_en_zh", label = "esther_mixed_en_zh" },
+  { value = "freya_mixed_en_zh", label = "freya_mixed_en_zh" },
+  { value = "gigi_mixed_en_zh", label = "gigi_mixed_en_zh" },
+  { value = "holly_mixed_en_zh", label = "holly_mixed_en_zh" },
+  { value = "lyla_mixed_en_zh", label = "lyla_mixed_en_zh" },
+  { value = "daisy_mixed_en_zh", label = "daisy_mixed_en_zh" },
+  { value = "tracy_es_zh", label = "tracy_es_zh" },
+  { value = "jess_ja_es_id_pt_en_zh", label = "jess_ja_es_id_pt_en_zh" },
+  { value = "pinky_es_ko_mixed_en_zh", label = "pinky_es_ko_mixed_en_zh" },
+  { value = "sweety_ja_es", label = "sweety_ja_es" },
+  { value = "sandy_es_mixed_en_zh", label = "sandy_es_mixed_en_zh" },
+  { value = "sven_de", label = "sven_de" },
+  { value = "minimi_ja", label = "minimi_ja" },
+  { value = "usseau_fr", label = "usseau_fr" },
+  { value = "felipe_es", label = "felipe_es" },
+  { value = "han_id", label = "han_id" },
+  { value = "martins_pt", label = "martins_pt" },
+  { value = "enzo_it", label = "enzo_it" },
+  { value = "shane_ko", label = "shane_ko" },
+  { value = "bonnie_zh", label = "bonnie_zh" },
+  { value = "felix_zh", label = "felix_zh" },
+  { value = "celeste_zh", label = "celeste_zh" },
+  { value = "monkey_king_zh", label = "monkey_king_zh" },
+]
+description = "Voice to use for synthesis. The preset name encodes the voice and its supported language codes. 'mixed_en_zh' means the voice can seamlessly blend English and Chinese; separate codes (e.g. 'en_zh') mean the voice supports each language independently."

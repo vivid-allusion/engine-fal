@@ -1,0 +1,60 @@
+id = "google-gemini-3_8-flash-tts"
+label = "Gemini 3.8 Flash TTS"
+category = "AUD"
+platform = "fal"
+endpoint = "google/gemini-3.8-flash-tts"
+description = "Gemini 3.8 Flash TTS on fal \u2014 speaks the Markdown file\u2019s words (line 1 onward) aloud and saves the sound file."
+
+# UNRENDERABLE: speakers turns
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Authorized callers may set false to request relaxed screening."
+
+[params.style_instructions]
+label = "Style Instructions"
+type = "text"
+optional = true
+description = "Delivery style, separate from the spoken transcript. Applies to all turns unless overridden."
+
+[params.voice]
+label = "Voice"
+type = "select"
+default = "Kore"
+optional = true
+options = [
+  { value = "Achernar", label = "Achernar" },
+  { value = "Achird", label = "Achird" },
+  { value = "Algenib", label = "Algenib" },
+  { value = "Algieba", label = "Algieba" },
+  { value = "Alnilam", label = "Alnilam" },
+  { value = "Aoede", label = "Aoede" },
+  { value = "Autonoe", label = "Autonoe" },
+  { value = "Callirrhoe", label = "Callirrhoe" },
+  { value = "Charon", label = "Charon" },
+  { value = "Despina", label = "Despina" },
+  { value = "Enceladus", label = "Enceladus" },
+  { value = "Erinome", label = "Erinome" },
+  { value = "Fenrir", label = "Fenrir" },
+  { value = "Gacrux", label = "Gacrux" },
+  { value = "Iapetus", label = "Iapetus" },
+  { value = "Kore", label = "Kore" },
+  { value = "Laomedeia", label = "Laomedeia" },
+  { value = "Leda", label = "Leda" },
+  { value = "Orus", label = "Orus" },
+  { value = "Pulcherrima", label = "Pulcherrima" },
+  { value = "Puck", label = "Puck" },
+  { value = "Rasalgethi", label = "Rasalgethi" },
+  { value = "Sadachbia", label = "Sadachbia" },
+  { value = "Sadaltager", label = "Sadaltager" },
+  { value = "Schedar", label = "Schedar" },
+  { value = "Sulafat", label = "Sulafat" },
+  { value = "Umbriel", label = "Umbriel" },
+  { value = "Vindemiatrix", label = "Vindemiatrix" },
+  { value = "Zephyr", label = "Zephyr" },
+  { value = "Zubenelgenubi", label = "Zubenelgenubi" },
+]
+description = "Prebuilt voice for single-speaker speech."

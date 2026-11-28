@@ -1,0 +1,63 @@
+"""fal text-to-speech models (offline)."""
+
+import os
+import tomllib
+from pathlib import Path
+from unittest.mock import MagicMock, patch
+
+import pytest
+
+from engine_fal import Engine, InputFile
+
+AUD = Path(__file__).resolve().parent.parent / "engine_fal/endpoints/AUD-Models"
+WAV = b"RIFF\x24\x00\x00\x00WAVEfmt " + b"\x00" * 24
+MP3 = b"ID3\x04\x00\x00\x00\x00\x00\x00" + b"\xff\xfb" + b"\x00" * 16
+
+
+def run(tmp_path, profile, reply, concurrency=1):
+    fc = MagicMock()
+    fc.subscribe.return_value = reply
+    fc.submit.return_value.get.return_value = reply
+    profile = {"media_type": "audio", "concurrency": concurrency, **profile}
+    item = InputFile(path=Path("/tmp/line.md"), prompt="Hello there.")
+    with patch.dict(os.environ, {"FAL_KEY": "test_key_0123456789abcdef"}), patch.dict(
+        "sys.modules", {"fal_client": fc}
+    ):
+        engine = Engine(profile, tmp_path / "out")
+        engine._input_props_cache = {}
+        results = engine.run([item])
+    return results, fc, sorted((tmp_path / "out").glob("*.*"))
+
+
+def test_toml_category_and_words_field():
+    d = tomllib.loads((AUD / "fal-ai-minimax-voice-design.toml").read_text())
+    assert (d["category"], d["platform"]) == ("AUD", "fal")
+    assert d["general"]["prompt_param"] == "preview_text"
+
+
+def test_words_go_to_prompt_param_and_fixed_input_is_sent(tmp_path):
+    reply = {"audio": {"url": (tmp_path / "a.wav").as_uri(), "content_type": "audio/wav"}}
+    (tmp_path / "a.wav").write_bytes(WAV)
+    profile = {"endpoint": "x/y", "prompt_param": "transcript", "fixed_input": {"voice": {"name": "Jennie"}}}
+    _, fc, _ = run(tmp_path, profile, reply)
+    sent = fc.subscribe.call_args.kwargs["arguments"]
+    assert sent == {"transcript": "Hello there.", "voice": {"name": "Jennie"}}
+
+
+@pytest.mark.parametrize("concurrency", [1, 2])
+@pytest.mark.parametrize(
+    "name,data,content_type,ext",
+    [("a.wav", WAV, "audio/wav", ".wav"), ("a.mp3", MP3, "audio/mpeg", ".mp3"),
+     ("a", MP3, "audio/mpeg", ".mp3"), ("b", WAV, "", ".wav")],
+)
+def test_speech_is_saved_with_fals_bytes_and_ending(tmp_path, concurrency, name, data, content_type, ext):
+    (tmp_path / name).write_bytes(data)
+    reply = {
+        "audio": {"url": (tmp_path / name).as_uri(), "content_type": content_type},
+        "timestamps": [{"text": "Hello"}],
+        "duration_ms": 900,
+    }
+    results, _, files = run(tmp_path, {"endpoint": "x/y"}, reply, concurrency)
+    assert [r.status for r in results] == ["ok"]
+    assert [f.suffix for f in files] == [ext]
+    assert files[0].read_bytes() == data

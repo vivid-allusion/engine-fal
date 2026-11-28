@@ -22,7 +22,8 @@ spaced and retried on 429 so a full sweep does not trip the rate limit.
 Coverage rules (per endpoint):
 - The model exists, is ``active`` (not ``deprecated``), and publishes an
   OpenAPI document with an Input schema.
-- Every server-side Input property except ``prompt`` is declared as
+- Every server-side Input property except the words field (``prompt``, or
+  the ``[general] prompt_param`` a speech model names) is declared as
   ``[general] image_url_param``, a ``[general] slots`` entry, or a
   ``[params.*]`` entry — unless it has no renderable shape (see below).
 - Every declared slot exists server-side and is a media (URL) input.
@@ -268,6 +269,9 @@ def check_toml(toml_path: Path, model: ModelInput) -> list[str]:
     params = data.get("params", {})
     primary = str(general.get("image_url_param") or "")
     slots = [str(slot) for slot in general.get("slots") or []]
+    words = str(general.get("prompt_param") or "prompt")
+    if words != "prompt" and words not in model.props:
+        errors.append(f"prompt_param '{words}' does not exist server-side")
 
     if len(slots) != len(set(slots)):
         errors.append("duplicate keys in [general] slots")
@@ -288,7 +292,7 @@ def check_toml(toml_path: Path, model: ModelInput) -> list[str]:
     undeclared = sorted(
         key
         for key in model.props
-        if key != "prompt"
+        if key != words
         and key != primary
         and key not in slots
         and key not in params

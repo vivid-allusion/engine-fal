@@ -217,6 +217,18 @@ class TestCheckToml:
     def test_clean_toml_passes(self, tmp_path):
         assert check_toml(_toml(tmp_path, CLEAN_TOML), _model()) == []
 
+    def test_prompt_param_names_the_exempt_words_field(self, tmp_path):
+        props = {**ALL_CLEAN_PROPS, "text": {"type": "string"}}
+        toml = CLEAN_TOML.replace("[general]\n", '[general]\nprompt_param = "text"\n')
+        errors = check_toml(_toml(tmp_path, toml), extract_input(_schema(props)))
+        # text is exempt, so only the now-undeclared prompt is reported
+        assert errors == ["server param(s) not declared: ['prompt']"]
+
+    def test_prompt_param_missing_server_side_flagged(self, tmp_path):
+        toml = CLEAN_TOML.replace("[general]\n", '[general]\nprompt_param = "words"\n')
+        errors = check_toml(_toml(tmp_path, toml), _model())
+        assert any("prompt_param 'words' does not exist" in error for error in errors)
+
     def test_undeclared_server_param_flagged(self, tmp_path):
         toml = CLEAN_TOML.replace('image_url_param = "image_url"\n', "")
         errors = check_toml(_toml(tmp_path, toml), _model())

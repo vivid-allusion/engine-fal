@@ -1,0 +1,47 @@
+id = "fal-ai-vibevoice-0_5b"
+label = "Vibevoice"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/vibevoice/0.5b"
+description = "Vibevoice on fal \u2014 speaks the Markdown file\u2019s words (line 1 onward) aloud and saves the sound file."
+
+[general]
+prompt_param = "script"
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true
+hidden = true
+description = "Random seed for reproducible generation."
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Authorized callers may set false to request relaxed screening."
+
+[params.cfg_scale]
+label = "CFG Scale"
+type = "number"
+default = 1.3
+optional = true
+min = 1
+max = 2
+description = "CFG (Classifier-Free Guidance) scale for generation. Higher values increase adherence to text."
+
+[params.speaker]
+label = "Speaker"
+type = "select"
+default = "Frank"
+options = [
+  { value = "Frank", label = "Frank" },
+  { value = "Wayne", label = "Wayne" },
+  { value = "Carter", label = "Carter" },
+  { value = "Emma", label = "Emma" },
+  { value = "Grace", label = "Grace" },
+  { value = "Mike", label = "Mike" },
+]
+description = "Voice to use for speaking."

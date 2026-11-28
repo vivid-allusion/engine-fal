@@ -25,7 +25,9 @@ class FalInputBuilder:
         fal_input.pop("fps", None)
 
         if self._profile.get("send_prompt", True):
-            fal_input["prompt"] = prompt
+            fal_input[self._profile.get("prompt_param", "prompt")] = prompt
+        # Inputs fal requires that no Markdown or wizard setting supplies (Async's voice).
+        fal_input.update(self._profile.get("fixed_input") or {})
         ref_key = self._reference_key()
         end_key = self._profile.get("end_image_param")
         if ref_key == "reference_image_urls":

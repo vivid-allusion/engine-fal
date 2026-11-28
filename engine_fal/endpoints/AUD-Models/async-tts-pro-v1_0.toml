@@ -1,0 +1,25 @@
+id = "async-tts-pro-v1_0"
+label = "Async Text to Speech Pro V1.0"
+category = "AUD"
+platform = "fal"
+endpoint = "async/tts-pro/v1.0"
+description = "Async Text to Speech Pro V1.0 on fal \u2014 speaks the Markdown file\u2019s words (line 1 onward) aloud and saves the sound file."
+
+# UNRENDERABLE: output_format voice
+[general]
+prompt_param = "transcript"
+fixed_input = { voice = { name = "Jennie" } }
+
+[params.language]
+label = "Language"
+type = "select"
+optional = true
+options = [
+  { value = "en", label = "en" },
+  { value = "fr", label = "fr" },
+  { value = "es", label = "es" },
+  { value = "de", label = "de" },
+  { value = "it", label = "it" },
+  { value = "pt", label = "pt" },
+]
+description = "Force synthesis in a specific language (ISO 639-1)."

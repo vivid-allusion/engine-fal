@@ -1,0 +1,176 @@
+id = "fal-ai-gemini-3_1-flash-tts"
+label = "Gemini 3.1 Flash Tts"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/gemini-3.1-flash-tts"
+description = "Gemini 3.1 Flash Tts on fal \u2014 speaks the Markdown file\u2019s words (line 1 onward) aloud and saves the sound file."
+
+# UNRENDERABLE: speakers
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 1
+optional = true
+min = 0
+max = 2
+description = "Controls the randomness of the speech output. Higher values produce more creative and varied delivery, while lower values make the output more predictable and focused."
+
+[params.language_code]
+label = "Language Code"
+type = "select"
+optional = true
+options = [
+  { value = "Arabic (Egypt)", label = "Arabic (Egypt)" },
+  { value = "Bangla (Bangladesh)", label = "Bangla (Bangladesh)" },
+  { value = "Dutch (Netherlands)", label = "Dutch (Netherlands)" },
+  { value = "English (India)", label = "English (India)" },
+  { value = "English (US)", label = "English (US)" },
+  { value = "French (France)", label = "French (France)" },
+  { value = "German (Germany)", label = "German (Germany)" },
+  { value = "Hindi (India)", label = "Hindi (India)" },
+  { value = "Indonesian (Indonesia)", label = "Indonesian (Indonesia)" },
+  { value = "Italian (Italy)", label = "Italian (Italy)" },
+  { value = "Japanese (Japan)", label = "Japanese (Japan)" },
+  { value = "Korean (South Korea)", label = "Korean (South Korea)" },
+  { value = "Marathi (India)", label = "Marathi (India)" },
+  { value = "Polish (Poland)", label = "Polish (Poland)" },
+  { value = "Portuguese (Brazil)", label = "Portuguese (Brazil)" },
+  { value = "Romanian (Romania)", label = "Romanian (Romania)" },
+  { value = "Russian (Russia)", label = "Russian (Russia)" },
+  { value = "Spanish (Spain)", label = "Spanish (Spain)" },
+  { value = "Tamil (India)", label = "Tamil (India)" },
+  { value = "Telugu (India)", label = "Telugu (India)" },
+  { value = "Thai (Thailand)", label = "Thai (Thailand)" },
+  { value = "Turkish (Turkey)", label = "Turkish (Turkey)" },
+  { value = "Ukrainian (Ukraine)", label = "Ukrainian (Ukraine)" },
+  { value = "Vietnamese (Vietnam)", label = "Vietnamese (Vietnam)" },
+  { value = "Afrikaans (South Africa)", label = "Afrikaans (South Africa)" },
+  { value = "Albanian (Albania)", label = "Albanian (Albania)" },
+  { value = "Amharic (Ethiopia)", label = "Amharic (Ethiopia)" },
+  { value = "Arabic (World)", label = "Arabic (World)" },
+  { value = "Armenian (Armenia)", label = "Armenian (Armenia)" },
+  { value = "Azerbaijani (Azerbaijan)", label = "Azerbaijani (Azerbaijan)" },
+  { value = "Basque (Spain)", label = "Basque (Spain)" },
+  { value = "Belarusian (Belarus)", label = "Belarusian (Belarus)" },
+  { value = "Bulgarian (Bulgaria)", label = "Bulgarian (Bulgaria)" },
+  { value = "Burmese (Myanmar)", label = "Burmese (Myanmar)" },
+  { value = "Catalan (Spain)", label = "Catalan (Spain)" },
+  { value = "Cebuano (Philippines)", label = "Cebuano (Philippines)" },
+  { value = "Chinese Mandarin (China)", label = "Chinese Mandarin (China)" },
+  { value = "Chinese Mandarin (Taiwan)", label = "Chinese Mandarin (Taiwan)" },
+  { value = "Croatian (Croatia)", label = "Croatian (Croatia)" },
+  { value = "Czech (Czech Republic)", label = "Czech (Czech Republic)" },
+  { value = "Danish (Denmark)", label = "Danish (Denmark)" },
+  { value = "English (Australia)", label = "English (Australia)" },
+  { value = "English (UK)", label = "English (UK)" },
+  { value = "Estonian (Estonia)", label = "Estonian (Estonia)" },
+  { value = "Filipino (Philippines)", label = "Filipino (Philippines)" },
+  { value = "Finnish (Finland)", label = "Finnish (Finland)" },
+  { value = "French (Canada)", label = "French (Canada)" },
+  { value = "Galician (Spain)", label = "Galician (Spain)" },
+  { value = "Georgian (Georgia)", label = "Georgian (Georgia)" },
+  { value = "Greek (Greece)", label = "Greek (Greece)" },
+  { value = "Gujarati (India)", label = "Gujarati (India)" },
+  { value = "Haitian Creole (Haiti)", label = "Haitian Creole (Haiti)" },
+  { value = "Hebrew (Israel)", label = "Hebrew (Israel)" },
+  { value = "Hungarian (Hungary)", label = "Hungarian (Hungary)" },
+  { value = "Icelandic (Iceland)", label = "Icelandic (Iceland)" },
+  { value = "Javanese (Java)", label = "Javanese (Java)" },
+  { value = "Kannada (India)", label = "Kannada (India)" },
+  { value = "Konkani (India)", label = "Konkani (India)" },
+  { value = "Lao (Laos)", label = "Lao (Laos)" },
+  { value = "Latin (Vatican City)", label = "Latin (Vatican City)" },
+  { value = "Latvian (Latvia)", label = "Latvian (Latvia)" },
+  { value = "Lithuanian (Lithuania)", label = "Lithuanian (Lithuania)" },
+  { value = "Luxembourgish (Luxembourg)", label = "Luxembourgish (Luxembourg)" },
+  { value = "Macedonian (North Macedonia)", label = "Macedonian (North Macedonia)" },
+  { value = "Maithili (India)", label = "Maithili (India)" },
+  { value = "Malagasy (Madagascar)", label = "Malagasy (Madagascar)" },
+  { value = "Malay (Malaysia)", label = "Malay (Malaysia)" },
+  { value = "Malayalam (India)", label = "Malayalam (India)" },
+  { value = "Mongolian (Mongolia)", label = "Mongolian (Mongolia)" },
+  { value = "Nepali (Nepal)", label = "Nepali (Nepal)" },
+  { value = "Norwegian Bokmal (Norway)", label = "Norwegian Bokmal (Norway)" },
+  { value = "Norwegian Nynorsk (Norway)", label = "Norwegian Nynorsk (Norway)" },
+  { value = "Odia (India)", label = "Odia (India)" },
+  { value = "Pashto (Afghanistan)", label = "Pashto (Afghanistan)" },
+  { value = "Persian (Iran)", label = "Persian (Iran)" },
+  { value = "Portuguese (Portugal)", label = "Portuguese (Portugal)" },
+  { value = "Punjabi (India)", label = "Punjabi (India)" },
+  { value = "Serbian (Serbia)", label = "Serbian (Serbia)" },
+  { value = "Sindhi (India)", label = "Sindhi (India)" },
+  { value = "Sinhala (Sri Lanka)", label = "Sinhala (Sri Lanka)" },
+  { value = "Slovak (Slovakia)", label = "Slovak (Slovakia)" },
+  { value = "Slovenian (Slovenia)", label = "Slovenian (Slovenia)" },
+  { value = "Spanish (Latin America)", label = "Spanish (Latin America)" },
+  { value = "Spanish (Mexico)", label = "Spanish (Mexico)" },
+  { value = "Swahili (Kenya)", label = "Swahili (Kenya)" },
+  { value = "Swedish (Sweden)", label = "Swedish (Sweden)" },
+  { value = "Urdu (Pakistan)", label = "Urdu (Pakistan)" },
+]
+description = "Language for multilingual synthesis. When set, steers the model to speak in the specified language. If not set, the model auto-detects the language from the text."
+
+[params.style_instructions]
+label = "Style Instructions"
+type = "text"
+optional = true
+description = "Optional style and delivery instructions prepended to the prompt. Controls expressiveness, accent, pace, tone, and emotional expression using natural language. Use this to separate style control from the text content. Examples: 'Speak warmly and slowly', 'Read this as a dramatic newscast', 'Use a British accent with a cheerful tone', 'Whisper mysteriously'."
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Check input content for safety. Disabling requires account authorization."
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+default = "mp3"
+optional = true
+options = [
+  { value = "wav", label = "wav" },
+  { value = "mp3", label = "mp3" },
+  { value = "ogg_opus", label = "ogg_opus" },
+]
+description = "Audio output format. mp3: compressed, small file size (recommended). wav: uncompressed PCM wrapped in WAV (24 kHz, 16-bit mono). ogg_opus: Ogg container with Opus codec, good quality-to-size ratio."
+
+[params.voice]
+label = "Voice"
+type = "select"
+default = "Kore"
+optional = true
+options = [
+  { value = "Achernar", label = "Achernar" },
+  { value = "Achird", label = "Achird" },
+  { value = "Algenib", label = "Algenib" },
+  { value = "Algieba", label = "Algieba" },
+  { value = "Alnilam", label = "Alnilam" },
+  { value = "Aoede", label = "Aoede" },
+  { value = "Autonoe", label = "Autonoe" },
+  { value = "Callirrhoe", label = "Callirrhoe" },
+  { value = "Charon", label = "Charon" },
+  { value = "Despina", label = "Despina" },
+  { value = "Enceladus", label = "Enceladus" },
+  { value = "Erinome", label = "Erinome" },
+  { value = "Fenrir", label = "Fenrir" },
+  { value = "Gacrux", label = "Gacrux" },
+  { value = "Iapetus", label = "Iapetus" },
+  { value = "Kore", label = "Kore" },
+  { value = "Laomedeia", label = "Laomedeia" },
+  { value = "Leda", label = "Leda" },
+  { value = "Orus", label = "Orus" },
+  { value = "Pulcherrima", label = "Pulcherrima" },
+  { value = "Puck", label = "Puck" },
+  { value = "Rasalgethi", label = "Rasalgethi" },
+  { value = "Sadachbia", label = "Sadachbia" },
+  { value = "Sadaltager", label = "Sadaltager" },
+  { value = "Schedar", label = "Schedar" },
+  { value = "Sulafat", label = "Sulafat" },
+  { value = "Umbriel", label = "Umbriel" },
+  { value = "Vindemiatrix", label = "Vindemiatrix" },
+  { value = "Zephyr", label = "Zephyr" },
+  { value = "Zubenelgenubi", label = "Zubenelgenubi" },
+]
+description = "Voice preset for single-speaker synthesis. 30 distinct voices are available. Ignored when speakers is set. Popular choices: Kore (strong, firm female), Puck (upbeat, lively male), Charon (calm, professional male), Zephyr (bright, clear female), Aoede (warm, melodic female)."

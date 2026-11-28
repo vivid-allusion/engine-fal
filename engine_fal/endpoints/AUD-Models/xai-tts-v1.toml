@@ -1,0 +1,85 @@
+id = "xai-tts-v1"
+label = "xAI Text to Speech"
+category = "AUD"
+platform = "fal"
+endpoint = "xai/tts/v1"
+description = "xAI Text to Speech on fal \u2014 speaks the Markdown file\u2019s words (line 1 onward) aloud and saves the sound file."
+
+# UNRENDERABLE: output_format
+[general]
+prompt_param = "text"
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Authorized callers may set false to request relaxed screening."
+
+[params.voice]
+label = "Voice"
+type = "select"
+default = "eve"
+optional = true
+options = [
+  { value = "carina", label = "carina" },
+  { value = "zagan", label = "zagan" },
+  { value = "helix", label = "helix" },
+  { value = "orion", label = "orion" },
+  { value = "luna", label = "luna" },
+  { value = "iris", label = "iris" },
+  { value = "altair", label = "altair" },
+  { value = "zenith", label = "zenith" },
+  { value = "perseus", label = "perseus" },
+  { value = "helios", label = "helios" },
+  { value = "lux", label = "lux" },
+  { value = "kepler", label = "kepler" },
+  { value = "rigel", label = "rigel" },
+  { value = "cosmo", label = "cosmo" },
+  { value = "celeste", label = "celeste" },
+  { value = "ursa", label = "ursa" },
+  { value = "sirius", label = "sirius" },
+  { value = "lumen", label = "lumen" },
+  { value = "castor", label = "castor" },
+  { value = "naksh", label = "naksh" },
+  { value = "atlas", label = "atlas" },
+  { value = "aurora", label = "aurora" },
+  { value = "liora", label = "liora" },
+  { value = "ara", label = "ara" },
+  { value = "eve", label = "eve" },
+  { value = "leo", label = "leo" },
+  { value = "rex", label = "rex" },
+  { value = "sal", label = "sal" },
+]
+description = "Built-in xAI voice to use for synthesis."
+
+[params.language]
+label = "Language"
+type = "select"
+default = "auto"
+optional = true
+options = [
+  { value = "auto", label = "auto" },
+  { value = "en", label = "en" },
+  { value = "ar-EG", label = "ar-EG" },
+  { value = "ar-SA", label = "ar-SA" },
+  { value = "ar-AE", label = "ar-AE" },
+  { value = "bn", label = "bn" },
+  { value = "zh", label = "zh" },
+  { value = "fr", label = "fr" },
+  { value = "de", label = "de" },
+  { value = "hi", label = "hi" },
+  { value = "id", label = "id" },
+  { value = "it", label = "it" },
+  { value = "ja", label = "ja" },
+  { value = "ko", label = "ko" },
+  { value = "pt-BR", label = "pt-BR" },
+  { value = "pt-PT", label = "pt-PT" },
+  { value = "ru", label = "ru" },
+  { value = "es-MX", label = "es-MX" },
+  { value = "es-ES", label = "es-ES" },
+  { value = "tr", label = "tr" },
+  { value = "vi", label = "vi" },
+]
+description = "BCP-47 language code or 'auto' for automatic detection. Supported: en, zh, fr, de, hi, id, it, ja, ko, pt-BR, pt-PT, ru, es-MX, es-ES, tr, vi, bn, ar-EG, ar-SA, ar-AE."

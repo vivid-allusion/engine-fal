@@ -8,6 +8,7 @@ secrets masked.
 import json
 import re
 import traceback  # noqa: F401 - re-exported for call sites
+import urllib.parse
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -30,6 +31,12 @@ def _output_stem(stem: str, ts: str) -> str:
     replaced, count = _EMBEDDED_TIMESTAMP_RE.subn(ts, stem, count=1)
     return replaced if count else f"{ts}-{stem}"
 
+
+_AUDIO_TYPES = {
+    "audio/wav": ".wav", "audio/x-wav": ".wav", "audio/wave": ".wav",
+    "audio/mpeg": ".mp3", "audio/mp3": ".mp3",
+    "audio/ogg": ".ogg", "audio/flac": ".flac",
+}
 
 _MASKED = "***masked***"
 _SECRET_KEY_RE = re.compile(
@@ -136,7 +143,13 @@ def _write_error_log(
 class FalOutputHandler:
     """Normalize provider results and save their files."""
 
-    def _infer_extension(self, url: str, media_type: str) -> str:
+    def _infer_extension(self, url: str, media_type: str, content_type: str = "") -> str:
+        if media_type == "audio":
+            # "" when neither the link nor the content type says; the caller sniffs the bytes.
+            suffix = Path(urllib.parse.urlparse(url).path).suffix.lower()
+            if suffix in _AUDIO_TYPES.values():
+                return suffix
+            return _AUDIO_TYPES.get(content_type.split(";")[0].strip().lower(), "")
         if media_type == "video":
             return ".mp4"
         for ext in (".mp4", ".mov", ".webm", ".glb"):
@@ -152,6 +165,8 @@ class FalOutputHandler:
         if isinstance(result, dict):
             if "model_mesh" in result:
                 return [result["model_mesh"]["url"]]
+            if media_type == "audio" and isinstance(result.get("audio"), dict):
+                return [result["audio"]]
             if "images" in result:
                 return [img["url"] for img in result["images"]]
             if "image" in result:
@@ -186,9 +201,13 @@ class FalOutputHandler:
         named_stem = _output_stem(stem, ts)
         saved = []
         for i, item in enumerate(raw_output):
+            content_type = ""
+            if isinstance(item, dict):
+                content_type = str(item.get("content_type") or "")
+                item = item["url"]
             if isinstance(item, str):
                 self._emit(f"{prefix} ⬇️  Downloading...")
-                ext = self._infer_extension(item, media_type)
+                ext = self._infer_extension(item, media_type, content_type)
                 suffix = "" if len(raw_output) == 1 else f"_{i}"
                 dest = dest_dir / f"{named_stem}-{idx}{suffix}{ext}"
                 temp = dest_dir / f".{dest.name}.part"
@@ -197,6 +216,9 @@ class FalOutputHandler:
                 except Exception:
                     temp.unlink(missing_ok=True)
                     raise
+                if not ext:
+                    ext = self._sniff_extension(temp.read_bytes(), media_type)
+                    dest = dest_dir / f"{named_stem}-{idx}{suffix}{ext}"
                 # Stage → announce → reveal: the Generator stamps the staged
                 # file inside this callback before the rename below, so the
                 # final name never appears unstamped (ProgressEvent.final_path).
@@ -245,6 +267,13 @@ class FalOutputHandler:
         matches by extension. Falls back to the profile's ``output_format``
         parameter, then to the media-type default.
         """
+        if media_type == "audio":
+            if data[:4] == b"RIFF" and data[8:12] == b"WAVE":
+                return ".wav"
+            for magic, ext in ((b"OggS", ".ogg"), (b"fLaC", ".flac")):
+                if data.startswith(magic):
+                    return ext
+            return ".mp3"
         for magic, ext in (
             (b"\xff\xd8\xff", ".jpg"),
             (b"\x89PNG\r\n\x1a\n", ".png"),

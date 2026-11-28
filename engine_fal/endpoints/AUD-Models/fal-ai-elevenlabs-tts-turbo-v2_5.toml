@@ -1,0 +1,97 @@
+id = "fal-ai-elevenlabs-tts-turbo-v2_5"
+label = "ElevenLabs TTS Turbo v2.5"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/elevenlabs/tts/turbo-v2.5"
+description = "ElevenLabs TTS Turbo v2.5 on fal \u2014 speaks the Markdown file\u2019s words (line 1 onward) aloud and saves the sound file."
+
+[general]
+prompt_param = "text"
+
+[params.stability]
+label = "Stability"
+type = "number"
+default = 0.5
+optional = true
+min = 0
+max = 1
+description = "Voice stability (0-1)"
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Check input content for safety. Disabling requires account authorization."
+
+[params.language_code]
+label = "Language Code"
+type = "text"
+optional = true
+description = "Language code (ISO 639-1) used to enforce a language for the model. An error will be returned if language code is not supported by the model."
+
+[params.speed]
+label = "Speed"
+type = "number"
+default = 1
+optional = true
+min = 0.7
+max = 1.2
+description = "Speech speed (0.7-1.2). Values below 1.0 slow down the speech, above 1.0 speed it up. Extreme values may affect quality."
+
+[params.previous_text]
+label = "Previous Text"
+type = "text"
+optional = true
+description = "The text that came before the text of the current request. Can be used to improve the speech's continuity when concatenating together multiple generations or to influence the speech's continuity in the current generation."
+
+[params.apply_text_normalization]
+label = "Apply Text Normalization"
+type = "select"
+default = "auto"
+optional = true
+options = [
+  { value = "auto", label = "auto" },
+  { value = "on", label = "on" },
+  { value = "off", label = "off" },
+]
+description = "This parameter controls text normalization with three modes: 'auto', 'on', and 'off'. When set to 'auto', the system will automatically decide whether to apply text normalization (e.g., spelling out numbers). With 'on', text normalization will always be applied, while with 'off', it will be skipped."
+
+[params.style]
+label = "Style"
+type = "number"
+default = 0
+optional = true
+min = 0
+max = 1
+description = "Style exaggeration (0-1)"
+
+[params.timestamps]
+label = "Timestamps"
+type = "boolean"
+default = false
+optional = true
+description = "Whether to return timestamps for each word in the generated speech"
+
+[params.voice]
+label = "Voice"
+type = "text"
+default = "Rachel"
+optional = true
+description = "The voice to use for speech generation"
+
+[params.next_text]
+label = "Next Text"
+type = "text"
+optional = true
+description = "The text that comes after the text of the current request. Can be used to improve the speech's continuity when concatenating together multiple generations or to influence the speech's continuity in the current generation."
+
+[params.similarity_boost]
+label = "Similarity Boost"
+type = "number"
+default = 0.75
+optional = true
+min = 0
+max = 1
+description = "Similarity boost (0-1)"

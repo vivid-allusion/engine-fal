@@ -1,0 +1,81 @@
+id = "fal-ai-kling-video-v1-tts"
+label = "Kling TTS"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/kling-video/v1/tts"
+description = "Kling TTS on fal \u2014 speaks the Markdown file\u2019s words (line 1 onward) aloud and saves the sound file."
+
+[general]
+prompt_param = "text"
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Disabling safety checks requires account authorization; unauthorized requests are always checked."
+
+[params.voice_speed]
+label = "Voice Speed"
+type = "number"
+default = 1
+optional = true
+min = 0.8
+max = 2
+description = "Rate of speech"
+
+[params.voice_id]
+label = "Voice Id"
+type = "select"
+default = "genshin_vindi2"
+optional = true
+options = [
+  { value = "genshin_vindi2", label = "genshin_vindi2" },
+  { value = "zhinen_xuesheng", label = "zhinen_xuesheng" },
+  { value = "AOT", label = "AOT" },
+  { value = "ai_shatang", label = "ai_shatang" },
+  { value = "genshin_klee2", label = "genshin_klee2" },
+  { value = "genshin_kirara", label = "genshin_kirara" },
+  { value = "ai_kaiya", label = "ai_kaiya" },
+  { value = "oversea_male1", label = "oversea_male1" },
+  { value = "ai_chenjiahao_712", label = "ai_chenjiahao_712" },
+  { value = "girlfriend_4_speech02", label = "girlfriend_4_speech02" },
+  { value = "chat1_female_new-3", label = "chat1_female_new-3" },
+  { value = "chat_0407_5-1", label = "chat_0407_5-1" },
+  { value = "cartoon-boy-07", label = "cartoon-boy-07" },
+  { value = "uk_boy1", label = "uk_boy1" },
+  { value = "cartoon-girl-01", label = "cartoon-girl-01" },
+  { value = "PeppaPig_platform", label = "PeppaPig_platform" },
+  { value = "ai_huangzhong_712", label = "ai_huangzhong_712" },
+  { value = "ai_huangyaoshi_712", label = "ai_huangyaoshi_712" },
+  { value = "ai_laoguowang_712", label = "ai_laoguowang_712" },
+  { value = "chengshu_jiejie", label = "chengshu_jiejie" },
+  { value = "you_pingjing", label = "you_pingjing" },
+  { value = "calm_story1", label = "calm_story1" },
+  { value = "uk_man2", label = "uk_man2" },
+  { value = "laopopo_speech02", label = "laopopo_speech02" },
+  { value = "heainainai_speech02", label = "heainainai_speech02" },
+  { value = "reader_en_m-v1", label = "reader_en_m-v1" },
+  { value = "commercial_lady_en_f-v1", label = "commercial_lady_en_f-v1" },
+  { value = "tiyuxi_xuedi", label = "tiyuxi_xuedi" },
+  { value = "tiexin_nanyou", label = "tiexin_nanyou" },
+  { value = "girlfriend_1_speech02", label = "girlfriend_1_speech02" },
+  { value = "girlfriend_2_speech02", label = "girlfriend_2_speech02" },
+  { value = "zhuxi_speech02", label = "zhuxi_speech02" },
+  { value = "uk_oldman3", label = "uk_oldman3" },
+  { value = "dongbeilaotie_speech02", label = "dongbeilaotie_speech02" },
+  { value = "chongqingxiaohuo_speech02", label = "chongqingxiaohuo_speech02" },
+  { value = "chuanmeizi_speech02", label = "chuanmeizi_speech02" },
+  { value = "chaoshandashu_speech02", label = "chaoshandashu_speech02" },
+  { value = "ai_taiwan_man2_speech02", label = "ai_taiwan_man2_speech02" },
+  { value = "xianzhanggui_speech02", label = "xianzhanggui_speech02" },
+  { value = "tianjinjiejie_speech02", label = "tianjinjiejie_speech02" },
+  { value = "diyinnansang_DB_CN_M_04-v2", label = "diyinnansang_DB_CN_M_04-v2" },
+  { value = "yizhipiannan-v1", label = "yizhipiannan-v1" },
+  { value = "guanxiaofang-v2", label = "guanxiaofang-v2" },
+  { value = "tianmeixuemei-v1", label = "tianmeixuemei-v1" },
+  { value = "daopianyansang-v1", label = "daopianyansang-v1" },
+  { value = "mengwa-v1", label = "mengwa-v1" },
+]
+description = "The voice ID to use for speech synthesis"

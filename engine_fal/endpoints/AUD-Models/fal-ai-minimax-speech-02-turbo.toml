@@ -1,0 +1,75 @@
+id = "fal-ai-minimax-speech-02-turbo"
+label = "MiniMax Speech-02 Turbo"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/minimax/speech-02-turbo"
+description = "MiniMax Speech-02 Turbo on fal \u2014 speaks the Markdown file\u2019s words (line 1 onward) aloud and saves the sound file."
+
+# UNRENDERABLE: audio_setting pronunciation_dict voice_setting
+[general]
+prompt_param = "text"
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Authorized callers may set false to request relaxed screening."
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+default = "hex"
+optional = true
+options = [
+  { value = "url", label = "url" },
+  { value = "hex", label = "hex" },
+]
+description = "Format of the output content (non-streaming only)"
+
+[params.language_boost]
+label = "Language Boost"
+type = "select"
+optional = true
+options = [
+  { value = "Chinese", label = "Chinese" },
+  { value = "Chinese,Yue", label = "Chinese,Yue" },
+  { value = "English", label = "English" },
+  { value = "Arabic", label = "Arabic" },
+  { value = "Russian", label = "Russian" },
+  { value = "Spanish", label = "Spanish" },
+  { value = "French", label = "French" },
+  { value = "Portuguese", label = "Portuguese" },
+  { value = "German", label = "German" },
+  { value = "Turkish", label = "Turkish" },
+  { value = "Dutch", label = "Dutch" },
+  { value = "Ukrainian", label = "Ukrainian" },
+  { value = "Vietnamese", label = "Vietnamese" },
+  { value = "Indonesian", label = "Indonesian" },
+  { value = "Japanese", label = "Japanese" },
+  { value = "Italian", label = "Italian" },
+  { value = "Korean", label = "Korean" },
+  { value = "Thai", label = "Thai" },
+  { value = "Polish", label = "Polish" },
+  { value = "Romanian", label = "Romanian" },
+  { value = "Greek", label = "Greek" },
+  { value = "Czech", label = "Czech" },
+  { value = "Finnish", label = "Finnish" },
+  { value = "Hindi", label = "Hindi" },
+  { value = "Bulgarian", label = "Bulgarian" },
+  { value = "Danish", label = "Danish" },
+  { value = "Hebrew", label = "Hebrew" },
+  { value = "Malay", label = "Malay" },
+  { value = "Slovak", label = "Slovak" },
+  { value = "Swedish", label = "Swedish" },
+  { value = "Croatian", label = "Croatian" },
+  { value = "Hungarian", label = "Hungarian" },
+  { value = "Norwegian", label = "Norwegian" },
+  { value = "Slovenian", label = "Slovenian" },
+  { value = "Catalan", label = "Catalan" },
+  { value = "Nynorsk", label = "Nynorsk" },
+  { value = "Afrikaans", label = "Afrikaans" },
+  { value = "auto", label = "auto" },
+]
+description = "Enhance recognition of specified languages and dialects"
