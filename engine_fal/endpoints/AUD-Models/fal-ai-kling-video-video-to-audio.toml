@@ -1,0 +1,33 @@
+id = "fal-ai-kling-video-video-to-audio"
+label = "Kling Video to Audio"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/kling-video/video-to-audio"
+description = "Kling Video to Audio on fal \u2014 makes sound effects for the Markdown\u2019s clip and saves the sound file."
+
+[general]
+image_url_param = "video_url"
+prompt_param = "sound_effect_prompt"
+prompt_optional = true
+
+[params.background_music_prompt]
+label = "Background Music Prompt"
+type = "text"
+default = "intense car race"
+optional = true
+description = "Background music prompt, 200 characters at most."
+
+[params.asmr_mode]
+label = "Asmr Mode"
+type = "boolean"
+default = false
+optional = true
+description = "Enhance detailed sound effects for immersive content."
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Check input content for safety. Disabling requires account authorization."

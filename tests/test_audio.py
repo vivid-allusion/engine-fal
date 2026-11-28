@@ -14,12 +14,12 @@ WAV = b"RIFF\x24\x00\x00\x00WAVEfmt " + b"\x00" * 24
 MP3 = b"ID3\x04\x00\x00\x00\x00\x00\x00" + b"\xff\xfb" + b"\x00" * 16
 
 
-def run(tmp_path, profile, reply, concurrency=1):
+def run(tmp_path, profile, reply, concurrency=1, words="Hello there.", clips=()):
     fc = MagicMock()
     fc.subscribe.return_value = reply
     fc.submit.return_value.get.return_value = reply
     profile = {"media_type": "audio", "concurrency": concurrency, **profile}
-    item = InputFile(path=Path("/tmp/line.md"), prompt="Hello there.")
+    item = InputFile(path=Path("/tmp/line.md"), prompt=words, reference_urls=list(clips))
     with patch.dict(os.environ, {"FAL_KEY": "test_key_0123456789abcdef"}), patch.dict(
         "sys.modules", {"fal_client": fc}
     ):
@@ -128,3 +128,46 @@ def test_octet_stream_flac_is_saved_as_flac(tmp_path, name):
     reply = {"audio": {"url": (tmp_path / name).as_uri(), "content_type": "application/octet-stream"}}
     _, _, files = run(tmp_path, {"endpoint": "fal-ai/mmaudio-v2/text-to-audio"}, reply)
     assert [(f.suffix, f.read_bytes()) for f in files] == [(".flac", flac)]
+
+
+CLIP_SFX = {
+    "mirelo-ai-sfx2-0-video-to-audio": "text_prompt",
+    "sonilo-v1-1-video-to-sound-effects": "prompt",
+    "fal-ai-kling-video-video-to-audio": "sound_effect_prompt",
+}
+
+
+@pytest.mark.parametrize("concurrency", [1, 2])
+@pytest.mark.parametrize("words", ["A door creaks.", ""])
+@pytest.mark.parametrize("name", CLIP_SFX)
+def test_clip_and_words_reach_their_fields(tmp_path, name, words, concurrency):
+    d = tomllib.loads((AUD / f"{name}.toml").read_text())
+    field = CLIP_SFX[name]
+    assert field not in d["params"]
+    (tmp_path / "a.wav").write_bytes(WAV)
+    reply = {"audio": {"url": (tmp_path / "a.wav").as_uri()}}
+    profile = {"endpoint": d["endpoint"], **d["general"]}
+    clip = "https://example.com/a.mp4"
+    results, fc, _ = run(tmp_path, profile, reply, concurrency, words, [clip])
+    assert [r.status for r in results] == ["ok"]
+    call = fc.subscribe.call_args
+    assert call.kwargs["arguments"] == {"video_url": clip, field: words or None}
+
+
+@pytest.mark.parametrize("concurrency", [1, 2])
+def test_other_models_still_refuse_empty_words(tmp_path, concurrency):
+    results, fc, _ = run(tmp_path, {"endpoint": "x/y"}, {}, concurrency, "")
+    assert [r.error_msg for r in results] == ["Empty prompt after applying prefix/suffix"]
+    assert not fc.subscribe.called
+
+
+@pytest.mark.parametrize("concurrency", [1, 2])
+def test_kling_saves_the_sound_and_never_the_video(tmp_path, concurrency):
+    (tmp_path / "a.mp3").write_bytes(MP3)
+    (tmp_path / "v.mp4").write_bytes(b"video")
+    reply = {
+        "audio": {"url": (tmp_path / "a.mp3").as_uri(), "content_type": "audio/mpeg"},
+        "video": {"url": (tmp_path / "v.mp4").as_uri(), "content_type": "video/mp4"},
+    }
+    _, _, files = run(tmp_path, {"endpoint": "fal-ai/kling-video/video-to-audio"}, reply, concurrency)
+    assert [(f.suffix, f.read_bytes()) for f in files] == [(".mp3", MP3)]

@@ -75,7 +75,7 @@ class Engine(FalInputBuilder, FalOutputHandler, RetryPolicy):
 
             self._emit(f"{prefix} 📡 Calling Fal.ai API...")
             prompt = f"{self._prefix}{item.prompt}{self._suffix}".strip()
-            if not prompt:
+            if not prompt and not self._profile.get("prompt_optional"):
                 reason = "Empty prompt after applying prefix/suffix"
                 log_path = _write_error_log(
                     dest_dir,

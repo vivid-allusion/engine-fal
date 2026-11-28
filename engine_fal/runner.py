@@ -77,7 +77,7 @@ def run_item(engine, fal_client, item, idx, total, state) -> list[OutputFile]:
 
     engine._emit(f"{prefix} 📡 Calling {engine.PROVIDER_NAME} API...")
     prompt = f"{engine._prefix}{item.prompt}{engine._suffix}".strip()
-    if not prompt:
+    if not prompt and not engine._profile.get("prompt_optional"):
         reason = "Empty prompt after applying prefix/suffix"
         log_path = error_log("empty_prompt", reason, None)
         return [

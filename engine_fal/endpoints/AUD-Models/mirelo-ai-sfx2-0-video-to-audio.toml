@@ -1,0 +1,78 @@
+id = "mirelo-ai-sfx2-0-video-to-audio"
+label = "Mirelo SFX 2.0 Video to Audio"
+category = "AUD"
+platform = "fal"
+endpoint = "mirelo-ai/sfx2.0/video-to-audio"
+description = "Mirelo SFX 2.0 Video to Audio on fal \u2014 makes sound effects for the Markdown\u2019s clip and saves the sound file."
+
+[general]
+image_url_param = "video_url"
+prompt_param = "text_prompt"
+prompt_optional = true
+
+[params.num_samples]
+label = "Num Samples"
+type = "integer"
+default = 2
+optional = true
+min = 1
+max = 4
+description = "Number of variations to generate. Billed per sample."
+
+[params.duration]
+label = "Duration"
+type = "number"
+default = 10
+optional = true
+min = 1
+max = 600
+description = "Seconds of sound to generate, clamped to the clip's length."
+
+[params.upload_audio_format]
+label = "Upload Audio Format"
+type = "select"
+default = "wav"
+optional = true
+options = [
+  { value = "wav", label = "wav" },
+  { value = "mp3", label = "mp3" },
+  { value = "aac", label = "aac" },
+  { value = "flac", label = "flac" },
+]
+description = "Audio format of each file"
+
+[params.preserve_speech]
+label = "Preserve Speech"
+type = "boolean"
+default = true
+optional = true
+description = "Keep the speech in the clip and generate the rest of the soundtrack around it."
+
+[params.return_speech]
+label = "Return Speech"
+type = "boolean"
+default = false
+optional = true
+description = "Also return the clip's separated speech as its own audio file."
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true
+min = -1
+max = 18446744073709552000
+description = "Seed for generation; -1 or unset is random."
+
+[params.upload_audio_bitrate_kbps]
+label = "Upload Audio Bitrate Kbps"
+type = "integer"
+optional = true
+min = 32
+max = 320
+description = "Bitrate in kbps for an mp3 or aac file. Refused with a lossless format."
+
+[params.negative_prompt]
+label = "Negative Prompt"
+type = "text"
+optional = true
+description = "Sounds to keep out of the result"
