@@ -1,0 +1,101 @@
+id = "fal-ai-elevenlabs-voice-changer"
+label = "ElevenLabs Voice Changer"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/elevenlabs/voice-changer"
+description = "ElevenLabs Voice Changer on fal — says the speech in the Markdown’s recording again in another voice and saves the sound file."
+
+[general]
+image_url_param = "audio_url"
+send_prompt = false
+prompt_optional = true
+
+[params.voice]
+label = "Voice"
+type = "text"
+default = "Rachel"
+optional = true
+description = "The voice to use for speech generation."
+
+[params.model_id]
+label = "Model"
+type = "select"
+default = "eleven_multilingual_sts_v2"
+options = [
+  { value = "eleven_multilingual_sts_v2", label = "eleven_multilingual_sts_v2" },
+  { value = "eleven_english_sts_v2", label = "eleven_english_sts_v2" },
+]
+optional = true
+description = "Multilingual v2 supports 29 languages; English v2 only English."
+
+[params.stability]
+label = "Stability"
+type = "number"
+min = 0
+max = 1
+optional = true
+description = "Lower allows more emotional variation; higher is more consistent."
+
+[params.similarity_boost]
+label = "Similarity Boost"
+type = "number"
+min = 0
+max = 1
+optional = true
+description = "How closely to match the original voice."
+
+[params.style]
+label = "Style"
+type = "number"
+min = 0
+max = 1
+optional = true
+description = "Style exaggeration. Nonzero values may be slower."
+
+[params.use_speaker_boost]
+label = "Use Speaker Boost"
+type = "boolean"
+optional = true
+description = "Boost similarity to the original speaker; slower."
+
+[params.remove_background_noise]
+label = "Remove Background Noise"
+type = "boolean"
+default = false
+optional = true
+description = "Remove background noise from the recording first."
+
+[params.seed]
+label = "Seed"
+type = "integer"
+hidden = true
+optional = true
+description = "Random seed for reproducibility."
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+default = "mp3_44100_128"
+options = [
+  { value = "mp3_22050_32", label = "mp3_22050_32" },
+  { value = "mp3_44100_32", label = "mp3_44100_32" },
+  { value = "mp3_44100_64", label = "mp3_44100_64" },
+  { value = "mp3_44100_96", label = "mp3_44100_96" },
+  { value = "mp3_44100_128", label = "mp3_44100_128" },
+  { value = "mp3_44100_192", label = "mp3_44100_192" },
+  { value = "pcm_8000", label = "pcm_8000" },
+  { value = "pcm_16000", label = "pcm_16000" },
+  { value = "pcm_22050", label = "pcm_22050" },
+  { value = "pcm_24000", label = "pcm_24000" },
+  { value = "pcm_44100", label = "pcm_44100" },
+  { value = "pcm_48000", label = "pcm_48000" },
+  { value = "ulaw_8000", label = "ulaw_8000" },
+  { value = "alaw_8000", label = "alaw_8000" },
+  { value = "opus_48000_32", label = "opus_48000_32" },
+  { value = "opus_48000_64", label = "opus_48000_64" },
+  { value = "opus_48000_96", label = "opus_48000_96" },
+  { value = "opus_48000_128", label = "opus_48000_128" },
+  { value = "opus_48000_192", label = "opus_48000_192" },
+]
+optional = true
+description = "Codec, sample rate and bitrate of the result."

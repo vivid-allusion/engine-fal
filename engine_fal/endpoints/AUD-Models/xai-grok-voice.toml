@@ -1,0 +1,55 @@
+id = "xai-grok-voice"
+label = "Grok Voice"
+category = "AUD"
+platform = "fal"
+endpoint = "xai/grok-voice"
+description = "Grok Voice on fal — answers the speech in the Markdown’s recording aloud, steered by any words, and saves the sound file."
+
+# UNRENDERABLE: tools
+[general]
+image_url_param = "audio_url"
+prompt_optional = true
+
+[params.voice]
+label = "Voice"
+type = "select"
+options = [
+  { value = "carina", label = "carina" },
+  { value = "zagan", label = "zagan" },
+  { value = "helix", label = "helix" },
+  { value = "orion", label = "orion" },
+  { value = "luna", label = "luna" },
+  { value = "iris", label = "iris" },
+  { value = "altair", label = "altair" },
+  { value = "zenith", label = "zenith" },
+  { value = "perseus", label = "perseus" },
+  { value = "helios", label = "helios" },
+  { value = "lux", label = "lux" },
+  { value = "kepler", label = "kepler" },
+  { value = "rigel", label = "rigel" },
+  { value = "cosmo", label = "cosmo" },
+  { value = "celeste", label = "celeste" },
+  { value = "ursa", label = "ursa" },
+  { value = "sirius", label = "sirius" },
+  { value = "lumen", label = "lumen" },
+  { value = "castor", label = "castor" },
+  { value = "naksh", label = "naksh" },
+  { value = "atlas", label = "atlas" },
+  { value = "aurora", label = "aurora" },
+  { value = "liora", label = "liora" },
+  { value = "ara", label = "ara" },
+  { value = "eve", label = "eve" },
+  { value = "leo", label = "leo" },
+  { value = "rex", label = "rex" },
+  { value = "sal", label = "sal" },
+]
+optional = true
+description = "Built-in xAI voice for the reply. Grok’s default when unset."
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+hidden = true
+optional = true
+description = "Authorized callers may set false to request relaxed screening."

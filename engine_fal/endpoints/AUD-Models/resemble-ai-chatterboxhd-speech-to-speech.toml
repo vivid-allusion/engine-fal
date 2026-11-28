@@ -1,0 +1,36 @@
+id = "resemble-ai-chatterboxhd-speech-to-speech"
+label = "Chatterbox HD Speech to Speech"
+category = "AUD"
+platform = "fal"
+endpoint = "resemble-ai/chatterboxhd/speech-to-speech"
+description = "Chatterbox HD Speech to Speech on fal — says the speech in the Markdown’s recording again in another voice and saves the sound file."
+
+[general]
+image_url_param = "source_audio_url"
+slots = ["target_voice_audio_url"]
+send_prompt = false
+prompt_optional = true
+
+[params.target_voice]
+label = "Target Voice"
+type = "select"
+options = [
+  { value = "Aurora", label = "Aurora" },
+  { value = "Blade", label = "Blade" },
+  { value = "Britney", label = "Britney" },
+  { value = "Carl", label = "Carl" },
+  { value = "Cliff", label = "Cliff" },
+  { value = "Richard", label = "Richard" },
+  { value = "Rico", label = "Rico" },
+  { value = "Siobhan", label = "Siobhan" },
+  { value = "Vicky", label = "Vicky" },
+]
+optional = true
+description = "Voice to use. A voice sample overrides it; with neither, the voice is random."
+
+[params.high_quality_audio]
+label = "High Quality Audio"
+type = "boolean"
+default = false
+optional = true
+description = "Upscale to 48kHz instead of 24kHz; slower."

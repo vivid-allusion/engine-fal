@@ -1,0 +1,13 @@
+id = "fal-ai-chatterbox-speech-to-speech"
+label = "Chatterbox Speech to Speech"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/chatterbox/speech-to-speech"
+description = "Chatterbox Speech to Speech on fal — says the speech in the Markdown’s recording again in another voice and saves the sound file."
+
+[general]
+image_url_param = "source_audio_url"
+slots = ["target_voice_audio_url"]
+slot_scalar = ["target_voice_audio_url"]
+send_prompt = false
+prompt_optional = true
