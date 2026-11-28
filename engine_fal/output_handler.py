@@ -163,6 +163,10 @@ class FalOutputHandler:
         if isinstance(result, list):
             return result
         if isinstance(result, dict):
+            if self._profile.get("returns_video"):
+                # Sonilo's "video" is its first take again, so "videos" wins; its separate "audio" is never saved.
+                clips = result.get("videos") or result.get("video")
+                return [c["url"] for c in (clips if isinstance(clips, list) else [clips])]
             if "model_mesh" in result:
                 return [result["model_mesh"]["url"]]
             if media_type == "audio":
@@ -195,6 +199,8 @@ class FalOutputHandler:
     ) -> list[Path]:
         if raw_output is None:
             return []
+        if self._profile.get("returns_video"):
+            media_type = "video"
         if not isinstance(raw_output, list):
             raw_output = [raw_output]
 

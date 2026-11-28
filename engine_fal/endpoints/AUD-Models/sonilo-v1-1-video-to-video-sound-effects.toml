@@ -1,0 +1,34 @@
+id = "sonilo-v1-1-video-to-video-sound-effects"
+label = "Sonilo v1.1 Video to Video Sound Effects"
+category = "AUD"
+platform = "fal"
+endpoint = "sonilo/v1.1/video-to-video-sound-effects"
+description = "Sonilo v1.1 Video to Video Sound Effects on fal — adds sound effects to the Markdown’s clip and saves the clip with the sound."
+
+# UNRENDERABLE: segments
+
+[general]
+image_url_param = "video_url"
+prompt_param = "prompt"
+prompt_optional = true
+returns_video = true
+
+[params.audio_format]
+label = "Audio Format"
+type = "select"
+default = "aac"
+optional = true
+options = [
+  { value = "wav", label = "wav" },
+  { value = "mp3", label = "mp3" },
+  { value = "aac", label = "aac" },
+  { value = "flac", label = "flac" },
+]
+description = "Audio file format: aac (default), mp3, wav, or flac."
+
+[params.keep_speech_vocal]
+label = "Keep Speech Vocal"
+type = "boolean"
+default = false
+optional = true
+description = "Keep the clip's speech and vocals, mixed in with the generated sound."

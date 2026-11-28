@@ -151,6 +151,9 @@ def is_media(key: str, spec: dict) -> bool:
     if spec.get("type") == "array":
         items = spec.get("items") or {}
         return isinstance(items, dict) and items.get("type") == "string"
+    # fal's File object (url, content_type, ...), as CassetteAI's video_url.
+    if spec.get("type") == "object":
+        return "url" in (spec.get("properties") or {})
     return False
 
 

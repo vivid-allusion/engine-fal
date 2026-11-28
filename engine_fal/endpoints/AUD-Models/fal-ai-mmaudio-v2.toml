@@ -1,0 +1,62 @@
+id = "fal-ai-mmaudio-v2"
+label = "MMAudio V2 Video to Video"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/mmaudio-v2"
+description = "MMAudio V2 Video to Video on fal — adds sound effects to the Markdown’s clip and saves the clip with the sound."
+
+[general]
+image_url_param = "video_url"
+prompt_param = "prompt"
+prompt_optional = true
+empty_prompt = ""
+returns_video = true
+
+[params.negative_prompt]
+label = "Negative Prompt"
+type = "text"
+default = ""
+optional = true
+description = "The negative prompt to generate the audio for."
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true
+min = 0
+max = 65535
+description = "The seed for the random number generator"
+
+[params.num_steps]
+label = "Num Steps"
+type = "integer"
+default = 25
+optional = true
+min = 4
+max = 50
+description = "The number of steps to generate the audio for."
+
+[params.duration]
+label = "Duration"
+type = "number"
+default = 8
+optional = true
+min = 1
+max = 30
+description = "The duration of the audio to generate."
+
+[params.cfg_strength]
+label = "Cfg Strength"
+type = "number"
+default = 4.5
+optional = true
+min = 0
+max = 20
+description = "The strength of Classifier Free Guidance."
+
+[params.mask_away_clip]
+label = "Mask Away Clip"
+type = "boolean"
+default = false
+optional = true
+description = "Whether to mask away the clip."

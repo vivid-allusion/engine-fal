@@ -1,0 +1,27 @@
+id = "fal-ai-pixverse-sound-effects"
+label = "PixVerse Sound Effects"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/pixverse/sound-effects"
+description = "PixVerse Sound Effects on fal — adds sound effects to the Markdown’s clip and saves the clip with the sound."
+
+[general]
+image_url_param = "video_url"
+prompt_param = "prompt"
+prompt_optional = true
+returns_video = true
+
+[params.original_sound_switch]
+label = "Original Sound Switch"
+type = "boolean"
+default = false
+optional = true
+description = "Whether to keep the original audio from the video"
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Authorized callers may set false to request relaxed screening."

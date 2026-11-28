@@ -26,7 +26,8 @@ class FalInputBuilder:
 
         if self._profile.get("send_prompt", True):
             # No words (prompt_optional models only) goes as null: left out, Kling uses its example.
-            fal_input[self._profile.get("prompt_param", "prompt")] = prompt or None
+            # MMAudio's prompt is required, so its profile sets empty_prompt = "".
+            fal_input[self._profile.get("prompt_param", "prompt")] = prompt or self._profile.get("empty_prompt")
         # Inputs fal requires that no Markdown or wizard setting supplies (Async's voice).
         fal_input.update(self._profile.get("fixed_input") or {})
         ref_key = self._reference_key()

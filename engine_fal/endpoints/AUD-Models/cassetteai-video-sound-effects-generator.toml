@@ -1,0 +1,12 @@
+id = "cassetteai-video-sound-effects-generator"
+label = "CassetteAI Video Sound Effects"
+category = "AUD"
+platform = "fal"
+endpoint = "cassetteai/video-sound-effects-generator"
+description = "CassetteAI Video Sound Effects on fal — adds sound effects to the Markdown’s clip and saves the clip with the sound."
+
+[general]
+image_url_param = "video_url"
+send_prompt = false
+prompt_optional = true
+returns_video = true
