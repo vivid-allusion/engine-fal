@@ -1,0 +1,24 @@
+id = "google-lyria-3-5"
+label = "Lyria 3.5"
+category = "AUD"
+platform = "fal"
+endpoint = "google/lyria-3.5"
+description = "Lyria 3.5 on fal \u2014 makes music from the Markdown file\u2019s words (line 1 onward) and saves the sound file."
+
+[general]
+image_url_param = "image_url"
+
+[params.negative_prompt]
+label = "Negative Prompt"
+type = "text"
+default = ""
+optional = true
+description = "Negative prompting is not supported by Lyria 3.5."
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Authorized callers may set false to request relaxed screening."

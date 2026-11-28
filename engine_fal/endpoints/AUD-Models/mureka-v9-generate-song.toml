@@ -1,0 +1,50 @@
+id = "mureka-v9-generate-song"
+label = "Mureka 9 Song"
+category = "AUD"
+platform = "fal"
+endpoint = "mureka/v9/generate/song"
+description = "Mureka 9 Song on fal \u2014 makes music from the Markdown file\u2019s words (line 1 onward) and saves the sound file."
+
+# UNRENDERABLE: styles
+
+[params.vocal_id]
+label = "Vocal Id"
+type = "text"
+optional = true
+description = "Voice ID returned by /voice/clone."
+
+[params.gender]
+label = "Gender"
+type = "select"
+optional = true
+options = [
+  { value = "female", label = "female" },
+  { value = "male", label = "male" },
+]
+description = "Preferred vocal gender for lyrics-to-song generation. An uploaded or cloned voice takes precedence."
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Authorized callers may set false to request relaxed screening."
+
+[params.reference_id]
+label = "Reference Id"
+type = "text"
+optional = true
+description = "Reference-music ID returned by /files/upload with purpose='reference'."
+
+[params.melody_id]
+label = "Melody Id"
+type = "text"
+optional = true
+description = "Melody ID returned by /files/upload with purpose='melody'. This cannot be combined with prompt, reference_id, or vocal_id."
+
+[params.lyrics]
+label = "Lyrics"
+type = "text"
+optional = true
+description = "Lyrics to sing, up to 5,000 characters. Provide this for lyrics-to-song generation; otherwise provide prompt for prompt-to-song generation."

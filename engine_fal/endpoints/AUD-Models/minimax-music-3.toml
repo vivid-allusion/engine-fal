@@ -1,0 +1,52 @@
+id = "minimax-music-3"
+label = "MiniMax Music 3"
+category = "AUD"
+platform = "fal"
+endpoint = "minimax/music-3"
+description = "MiniMax Music 3 on fal \u2014 makes music from the Markdown file\u2019s words (line 1 onward) and saves the sound file."
+
+[params.guidance_scale]
+label = "Guidance Scale"
+type = "number"
+default = 1.7
+optional = true
+min = 0
+max = 20
+description = "Classifier-free guidance scale of the flow-matching stage."
+
+[params.lyrics]
+label = "Lyrics"
+type = "text"
+description = "The lyrics to sing. Structure tags such as [intro], [verse], [pre-chorus], [chorus], [post-chorus], [bridge], [instrumental], [solo] and [outro] must each be on their own line; text on the same line as a leading tag is dropped by the model's input contract."
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true
+description = "Random seed for reproducibility. If not provided, a random seed will be used."
+
+[params.num_inference_steps]
+label = "Num Inference Steps"
+type = "integer"
+default = 30
+optional = true
+min = 1
+max = 100
+description = "Number of flow-matching Euler steps per 8-second denoising chunk. More steps improve quality at the cost of speed."
+
+[params.duration]
+label = "Duration"
+type = "number"
+default = 60
+optional = true
+min = 1
+max = 300
+description = "Upper bound on the generated audio length in seconds. The model may stop earlier; the actual duration is returned in the output."
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Authorized callers may set false to request relaxed screening."

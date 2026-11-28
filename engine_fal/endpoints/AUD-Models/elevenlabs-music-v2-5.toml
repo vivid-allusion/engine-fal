@@ -1,0 +1,71 @@
+id = "elevenlabs-music-v2-5"
+label = "ElevenLabs Music v2.5"
+category = "AUD"
+platform = "fal"
+endpoint = "elevenlabs/music/v2.5"
+description = "ElevenLabs Music v2.5 on fal \u2014 makes music from the Markdown file\u2019s words (line 1 onward) and saves the sound file."
+
+# UNRENDERABLE: composition_plan
+
+[params.music_length_ms]
+label = "Music Length Ms"
+type = "integer"
+optional = true
+min = 3000
+max = 600000
+description = "The length of the song to generate in milliseconds. Used only in conjunction with prompt. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt."
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Check input content for safety. Disabling requires account authorization."
+
+[params.force_instrumental]
+label = "Force Instrumental"
+type = "boolean"
+default = false
+optional = true
+description = "If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the prompt. Can only be used with prompt."
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+default = "mp3_48000_192"
+optional = true
+options = [
+  { value = "mp3_22050_32", label = "mp3_22050_32" },
+  { value = "mp3_24000_48", label = "mp3_24000_48" },
+  { value = "mp3_44100_32", label = "mp3_44100_32" },
+  { value = "mp3_44100_64", label = "mp3_44100_64" },
+  { value = "mp3_44100_96", label = "mp3_44100_96" },
+  { value = "mp3_44100_128", label = "mp3_44100_128" },
+  { value = "mp3_44100_192", label = "mp3_44100_192" },
+  { value = "mp3_48000_128", label = "mp3_48000_128" },
+  { value = "mp3_48000_192", label = "mp3_48000_192" },
+  { value = "mp3_48000_240", label = "mp3_48000_240" },
+  { value = "mp3_48000_320", label = "mp3_48000_320" },
+  { value = "pcm_8000", label = "pcm_8000" },
+  { value = "pcm_16000", label = "pcm_16000" },
+  { value = "pcm_22050", label = "pcm_22050" },
+  { value = "pcm_24000", label = "pcm_24000" },
+  { value = "pcm_32000", label = "pcm_32000" },
+  { value = "pcm_44100", label = "pcm_44100" },
+  { value = "pcm_48000", label = "pcm_48000" },
+  { value = "ulaw_8000", label = "ulaw_8000" },
+  { value = "alaw_8000", label = "alaw_8000" },
+  { value = "opus_48000_32", label = "opus_48000_32" },
+  { value = "opus_48000_64", label = "opus_48000_64" },
+  { value = "opus_48000_96", label = "opus_48000_96" },
+  { value = "opus_48000_128", label = "opus_48000_128" },
+  { value = "opus_48000_192", label = "opus_48000_192" },
+]
+description = "Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. Note that the \u03bc-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs."
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true
+description = "Random seed to initialize the music generation process. Can only be used with composition_plan. The same seed with the same parameters gives more consistent results, but exact reproducibility is not guaranteed."

@@ -61,3 +61,36 @@ def test_speech_is_saved_with_fals_bytes_and_ending(tmp_path, concurrency, name,
     assert [r.status for r in results] == ["ok"]
     assert [f.suffix for f in files] == [ext]
     assert files[0].read_bytes() == data
+
+
+MUSIC = [p for p in AUD.glob("*.toml") if tomllib.loads(p.read_text()).get("description", "").find("makes music") > 0]
+
+
+def test_music_tomls_are_aud_and_ace_step_words_go_to_tags():
+    assert len(MUSIC) == 28
+    for p in MUSIC:
+        d = tomllib.loads(p.read_text())
+        assert (d["category"], d["platform"]) == ("AUD", "fal")
+    ace = tomllib.loads((AUD / "fal-ai-ace-step.toml").read_text())
+    assert ace["general"]["prompt_param"] == "tags"
+
+
+M4A = b"\x00\x00\x00\x20ftypM4A \x00\x00\x02\x00M4A isomiso2"
+
+
+def test_cassetteai_audio_file_is_saved(tmp_path):
+    (tmp_path / "a.wav").write_bytes(WAV)
+    reply = {"audio_file": {"url": (tmp_path / "a.wav").as_uri(), "content_type": "audio/wav"}}
+    results, _, files = run(tmp_path, {"endpoint": "cassetteai/music-generator"}, reply)
+    assert [f.read_bytes() for f in files] == [WAV]
+
+
+def test_sonilo_saves_every_take_once_as_m4a(tmp_path):
+    takes = []
+    for n in (1, 2):
+        (tmp_path / f"t{n}").write_bytes(M4A + bytes([n]))
+        takes.append({"url": (tmp_path / f"t{n}").as_uri(), "content_type": "audio/mp4"})
+    reply = {"audio": takes[0], "audios": takes}
+    _, _, files = run(tmp_path, {"endpoint": "sonilo/v1.1/text-to-music"}, reply)
+    assert sorted(f.read_bytes() for f in files) == [M4A + b"\x01", M4A + b"\x02"]
+    assert {f.suffix for f in files} == {".m4a"}

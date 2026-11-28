@@ -1,0 +1,24 @@
+id = "fal-ai-lyria3"
+label = "Lyria 3"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/lyria3"
+description = "Lyria 3 on fal \u2014 makes music from the Markdown file\u2019s words (line 1 onward) and saves the sound file."
+
+[general]
+image_url_param = "image_url"
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Authorized callers may set false to request relaxed screening."
+
+[params.negative_prompt]
+label = "Negative Prompt"
+type = "text"
+default = ""
+optional = true
+description = "Negative prompting is not supported by Lyria 3."

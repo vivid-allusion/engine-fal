@@ -1,0 +1,24 @@
+id = "sonilo-v1-1-text-to-music"
+label = "Sonilo v1.1 Text to Music"
+category = "AUD"
+platform = "fal"
+endpoint = "sonilo/v1.1/text-to-music"
+description = "Sonilo v1.1 Text to Music on fal \u2014 makes music from the Markdown file\u2019s words (line 1 onward) and saves the sound file."
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 90
+optional = true
+min = 1
+max = 600
+description = "Requested output duration in seconds (max 600). Also used for billing (one billable unit per second per sample, rounded up; each sample under 10s bills as 10s)."
+
+[params.num_samples]
+label = "Num Samples"
+type = "integer"
+default = 1
+optional = true
+min = 1
+max = 3
+description = "How many distinct music tracks to generate."

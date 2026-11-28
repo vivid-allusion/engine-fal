@@ -1,0 +1,37 @@
+id = "fal-ai-minimax-music-v2-5"
+label = "MiniMax Music v2.5"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/minimax-music/v2.5"
+description = "MiniMax Music v2.5 on fal \u2014 makes music from the Markdown file\u2019s words (line 1 onward) and saves the sound file."
+
+# UNRENDERABLE: audio_setting
+
+[params.lyrics]
+label = "Lyrics"
+type = "text"
+default = ""
+optional = true
+description = "Lyrics of the song. Use \\n to separate lines. Supports structure tags: [Intro], [Verse], [Pre Chorus], [Chorus], [Bridge], [Outro], [Interlude], [Hook], [Break], [Solo], [Inst]. Max 3500 characters. Required when is_instrumental is false and lyrics_optimizer is false."
+
+[params.is_instrumental]
+label = "Is Instrumental"
+type = "boolean"
+default = false
+optional = true
+description = "When true, generates vocal-free instrumental music."
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Authorized callers may set false to request relaxed screening."
+
+[params.lyrics_optimizer]
+label = "Lyrics Optimizer"
+type = "boolean"
+default = false
+optional = true
+description = "When true and lyrics is empty, auto-generates lyrics from the prompt."

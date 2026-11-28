@@ -1,0 +1,13 @@
+id = "cassetteai-music-generator"
+label = "CassetteAI Music Generator"
+category = "AUD"
+platform = "fal"
+endpoint = "cassetteai/music-generator"
+description = "CassetteAI Music Generator on fal \u2014 makes music from the Markdown file\u2019s words (line 1 onward) and saves the sound file."
+
+[params.duration]
+label = "Duration"
+type = "integer"
+min = 10
+max = 180
+description = "The duration of the generated music in seconds."

@@ -35,7 +35,7 @@ def _output_stem(stem: str, ts: str) -> str:
 _AUDIO_TYPES = {
     "audio/wav": ".wav", "audio/x-wav": ".wav", "audio/wave": ".wav",
     "audio/mpeg": ".mp3", "audio/mp3": ".mp3",
-    "audio/ogg": ".ogg", "audio/flac": ".flac",
+    "audio/ogg": ".ogg", "audio/flac": ".flac", "audio/mp4": ".m4a",
 }
 
 _MASKED = "***masked***"
@@ -165,8 +165,13 @@ class FalOutputHandler:
         if isinstance(result, dict):
             if "model_mesh" in result:
                 return [result["model_mesh"]["url"]]
-            if media_type == "audio" and isinstance(result.get("audio"), dict):
-                return [result["audio"]]
+            if media_type == "audio":
+                # Sonilo's "audio" is its first take again, so "audios" wins.
+                if isinstance(result.get("audios"), list) and result["audios"]:
+                    return result["audios"]
+                for key in ("audio", "audio_file"):
+                    if isinstance(result.get(key), dict):
+                        return [result[key]]
             if "images" in result:
                 return [img["url"] for img in result["images"]]
             if "image" in result:

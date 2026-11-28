@@ -1,0 +1,53 @@
+id = "fal-ai-stable-audio-25-text-to-audio"
+label = "Stable Audio 2.5"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/stable-audio-25/text-to-audio"
+description = "Stable Audio 2.5 on fal \u2014 makes music from the Markdown file\u2019s words (line 1 onward) and saves the sound file."
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true
+
+[params.guidance_scale]
+label = "Guidance Scale"
+type = "number"
+default = 1
+optional = true
+min = 1
+max = 25
+description = "How strictly the diffusion process adheres to the prompt text (higher values make your audio closer to your prompt)."
+
+[params.num_inference_steps]
+label = "Num Inference Steps"
+type = "integer"
+default = 8
+optional = true
+min = 4
+max = 8
+description = "The number of steps to denoise the audio for"
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Authorized callers may set false to request relaxed screening."
+
+[params.seconds_total]
+label = "Seconds Total"
+type = "integer"
+default = 190
+optional = true
+min = 1
+max = 190
+description = "The duration of the audio clip to generate"
+
+[params.sync_mode]
+label = "Sync Mode"
+type = "boolean"
+default = false
+optional = true
+description = "If `True`, the media will be returned as a data URI and the output data won't be available in the request history."

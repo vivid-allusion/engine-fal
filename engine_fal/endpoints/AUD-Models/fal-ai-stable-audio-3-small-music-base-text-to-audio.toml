@@ -1,0 +1,91 @@
+id = "fal-ai-stable-audio-3-small-music-base-text-to-audio"
+label = "Stable Audio 3 Small Music Base"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/stable-audio-3/small/music/base/text-to-audio"
+description = "Stable Audio 3 Small Music Base on fal \u2014 makes music from the Markdown file\u2019s words (line 1 onward) and saves the sound file."
+
+[params.sync_mode]
+label = "Sync Mode"
+type = "boolean"
+default = false
+optional = true
+description = "If True, the audio is returned inline as a data URI and the result is not saved to the request history."
+
+[params.duration]
+label = "Duration"
+type = "number"
+default = 30
+optional = true
+min = 1
+max = 120
+description = "Duration of the generated audio in seconds."
+
+[params.enable_prompt_expansion]
+label = "Enable Prompt Expansion"
+type = "boolean"
+default = false
+optional = true
+description = "If True, the prompt will be expanded using an LLM for more detailed and higher quality results."
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+default = "mp3"
+optional = true
+options = [
+  { value = "mp3", label = "mp3" },
+  { value = "wav", label = "wav" },
+  { value = "flac", label = "flac" },
+  { value = "ogg", label = "ogg" },
+  { value = "opus", label = "opus" },
+  { value = "m4a", label = "m4a" },
+  { value = "aac", label = "aac" },
+]
+description = "Container format for the generated audio output."
+
+[params.guidance_scale]
+label = "Guidance Scale"
+type = "number"
+default = 7
+optional = true
+min = 0
+max = 25
+description = "Classifier-free guidance scale. Higher values follow the prompt more strictly; ~7.0 is a good starting point for base checkpoints."
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true
+description = "Random seed for reproducible outputs. Omit for a random seed."
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Enable NSFW content safety checking."
+
+[params.bitrate]
+label = "Bitrate"
+type = "text"
+default = "192k"
+optional = true
+description = "Audio bitrate for compressed output formats (e.g., mp3, aac, opus). Format e.g. '192k' or '320k'. Ignored for lossless formats (wav, flac)."
+
+[params.negative_prompt]
+label = "Negative Prompt"
+type = "text"
+default = ""
+optional = true
+description = "Text description of qualities to avoid in the output."
+
+[params.num_inference_steps]
+label = "Num Inference Steps"
+type = "integer"
+default = 50
+optional = true
+min = 1
+max = 100
+description = "Number of sampling steps. Base (non-distilled) checkpoints typically need ~50 for good quality."

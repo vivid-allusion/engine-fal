@@ -1,0 +1,17 @@
+id = "fal-ai-minimax-music"
+label = "MiniMax Music"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/minimax-music"
+description = "MiniMax Music on fal \u2014 makes music from the Markdown file\u2019s words (line 1 onward) and saves the sound file."
+
+[general]
+image_url_param = "reference_audio_url"
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Authorized callers may set false to request relaxed screening."

@@ -1,0 +1,134 @@
+id = "fal-ai-ace-step"
+label = "ACE-Step"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/ace-step"
+description = "ACE-Step on fal \u2014 makes music from the Markdown file\u2019s words (line 1 onward) and saves the sound file."
+
+[general]
+prompt_param = "tags"
+
+[params.minimum_guidance_scale]
+label = "Minimum Guidance Scale"
+type = "number"
+default = 3
+optional = true
+min = 0
+max = 200
+description = "Minimum guidance scale for the generation after the decay."
+
+[params.tag_guidance_scale]
+label = "Tag Guidance Scale"
+type = "number"
+default = 5
+optional = true
+min = 0
+max = 10
+description = "Tag guidance scale for the generation."
+
+[params.guidance_interval]
+label = "Guidance Interval"
+type = "number"
+default = 0.5
+optional = true
+min = 0
+max = 1
+description = "Guidance interval for the generation. 0.5 means only apply guidance in the middle steps (0.25 * infer_steps to 0.75 * infer_steps)"
+
+[params.granularity_scale]
+label = "Granularity Scale"
+type = "integer"
+default = 10
+optional = true
+min = -100
+max = 100
+description = "Granularity scale for the generation process. Higher values can reduce artifacts."
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true
+description = "Random seed for reproducibility. If not provided, a random seed will be used."
+
+[params.guidance_scale]
+label = "Guidance Scale"
+type = "number"
+default = 15
+optional = true
+min = 0
+max = 200
+description = "Guidance scale for the generation."
+
+[params.scheduler]
+label = "Scheduler"
+type = "select"
+default = "euler"
+optional = true
+options = [
+  { value = "euler", label = "euler" },
+  { value = "heun", label = "heun" },
+]
+description = "Scheduler to use for the generation process."
+
+[params.lyric_guidance_scale]
+label = "Lyric Guidance Scale"
+type = "number"
+default = 1.5
+optional = true
+min = 0
+max = 10
+description = "Lyric guidance scale for the generation."
+
+[params.guidance_interval_decay]
+label = "Guidance Interval Decay"
+type = "number"
+default = 0
+optional = true
+min = 0
+max = 1
+description = "Guidance interval decay for the generation. Guidance scale will decay from guidance_scale to min_guidance_scale in the interval. 0.0 means no decay."
+
+[params.number_of_steps]
+label = "Number Of Steps"
+type = "integer"
+default = 27
+optional = true
+min = 3
+max = 60
+description = "Number of steps to generate the audio."
+
+[params.duration]
+label = "Duration"
+type = "number"
+default = 60
+optional = true
+min = 5
+max = 240
+description = "The duration of the generated audio in seconds."
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Check input content for safety. Disabling requires account authorization."
+
+[params.lyrics]
+label = "Lyrics"
+type = "text"
+default = ""
+optional = true
+description = "Lyrics to be sung in the audio. If not provided or if [inst] or [instrumental] is the content of this field, no lyrics will be sung. Use control structures like [verse], [chorus] and [bridge] to control the structure of the song."
+
+[params.guidance_type]
+label = "Guidance Type"
+type = "select"
+default = "apg"
+optional = true
+options = [
+  { value = "cfg", label = "cfg" },
+  { value = "apg", label = "apg" },
+  { value = "cfg_star", label = "cfg_star" },
+]
+description = "Type of CFG to use for the generation process."

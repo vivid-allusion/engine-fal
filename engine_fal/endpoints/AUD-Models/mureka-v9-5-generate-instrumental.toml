@@ -1,0 +1,20 @@
+id = "mureka-v9-5-generate-instrumental"
+label = "Mureka 9.5 Instrumental"
+category = "AUD"
+platform = "fal"
+endpoint = "mureka/v9.5/generate/instrumental"
+description = "Mureka 9.5 Instrumental on fal \u2014 makes music from the Markdown file\u2019s words (line 1 onward) and saves the sound file."
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Authorized callers may set false to request relaxed screening."
+
+[params.instrumental_id]
+label = "Instrumental Id"
+type = "text"
+optional = true
+description = "Instrumental ID returned by /files/upload with purpose='instrumental'. Provide exactly one of instrumental_id or prompt."

@@ -1,0 +1,27 @@
+id = "fal-ai-lyria2"
+label = "Lyria 2"
+category = "AUD"
+platform = "fal"
+endpoint = "fal-ai/lyria2"
+description = "Lyria 2 on fal \u2014 makes music from the Markdown file\u2019s words (line 1 onward) and saves the sound file."
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true
+optional = true
+hidden = true
+description = "Authorized callers may set false to request relaxed screening."
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true
+description = "A seed for deterministic generation. If provided, the model will attempt to produce the same audio given the same prompt and other parameters."
+
+[params.negative_prompt]
+label = "Negative Prompt"
+type = "text"
+default = "low quality"
+optional = true
+description = "A description of what to exclude from the generated audio"
