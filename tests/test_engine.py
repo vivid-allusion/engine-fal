@@ -1046,6 +1046,13 @@ class TestListStandbyProfiles:
         assert vids
         assert all("VID" in p.parts for p in vids)
 
+    def test_aud_shelf_returns_only_audio_yamls(self):
+        from engine_fal import list_standby_profiles
+
+        auds = list_standby_profiles("AUD")
+        assert auds
+        assert all("AUD" in p.parts for p in auds)
+
     def test_unknown_media_type_returns_empty(self):
         from engine_fal import list_standby_profiles
 

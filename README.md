@@ -65,7 +65,7 @@ engine-fal/
 │   │   ├── VID-Models/    ← video model TOMLs (ltx, minimax, h3-max-turbo, seedance-2.5)
 │   │   ├── TXT-Models/    ← .gitkeep (fal.ai is image/video only)
 │   │   └── Vision-Models/ ← .gitkeep (fal.ai is image/video only)
-│   └── profiles/standby/{IMG,VID}/ ← publishable standby YAML profiles by media type
+│   └── profiles/standby/{IMG,VID,AUD}/ ← publishable standby YAML profiles by media type
 ├── scripts/
 │   └── check_schema_sync.py ← live schema ↔ TOML drift gate
 ├── pyproject.toml      ← pip install definition

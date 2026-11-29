@@ -1,0 +1,11 @@
+# Eleven v4 Turbo — Text to Speech
+platform: fal
+endpoint: elevenlabs/tts/eleven-v4-turbo
+media_type: audio
+concurrency: 1
+prompt_param: text
+parameters:
+  voice: "Rachel"
+  stability: 0.5
+  similarity_boost: 0.75
+  output_format: "mp3_44100_128"

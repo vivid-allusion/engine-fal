@@ -10,12 +10,13 @@ def list_standby_profiles(media_type: str | None = None) -> list[Path]:
     """Return sorted standby YAML paths, optionally filtered by media type.
 
     Standby profiles live in category subdirectories mirroring the endpoint
-    catalog: ``profiles/standby/IMG/`` and ``profiles/standby/VID/``. The
+    catalog: ``profiles/standby/IMG/``, ``VID/`` and ``AUD/``. The
     loading Generator declares its media type (Image Generator → IMG,
-    Video Generator → VID) and the engine seeds only the matching shelf.
+    Video Generator → VID, Audio Generator → AUD) and the engine seeds only the
+    matching shelf.
 
     Args:
-        media_type: ``'IMG'`` or ``'VID'`` (case-insensitive). ``None``
+        media_type: ``'IMG'``, ``'VID'`` or ``'AUD'`` (case-insensitive). ``None``
             returns every standby profile — legacy behavior.
 
     Returns:

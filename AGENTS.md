@@ -112,7 +112,7 @@ Generators find this Engine via `engine_loader.py`:
 | `engine_fal/output_handler.py` | Result normalization, stream sniffing, atomic save (mixin) |
 | `engine_fal/retry_policy.py` | Backoff, Retry-After, error classification (mixin) |
 | `engine_fal/endpoints/` | TOML model catalog (IMG/VID/TXT/Vision) |
-| `engine_fal/profiles/standby/` | Publishable YAML profiles by category (IMG/VID) |
+| `engine_fal/profiles/standby/` | Publishable YAML profiles by category (IMG/VID/AUD) |
 | `scripts/check_schema_sync.py` | Live schema ↔ TOML drift checker (NON-NEGOTIABLE gate) |
 | `tests/test_engine.py` | Unit tests |
 | `tests/test_schema_sync.py` | Offline checker-logic tests |
