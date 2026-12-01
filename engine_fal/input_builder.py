@@ -132,6 +132,48 @@ class FalInputBuilder:
                 return False
         return value
 
+    def _check_profile_settings(self) -> None:
+        """Raise one EngineError listing every profile setting the model cannot take."""
+        props = self._input_props()
+        problems = []
+        for key, raw in (self._profile.get("parameters") or {}).items():
+            param = props.get(key)
+            if not isinstance(param, dict):
+                continue
+            if raw is None or (isinstance(raw, str) and not raw.strip()):
+                continue
+            value = self._coerce_param_value(key, raw, props)
+            is_num = isinstance(value, (int, float)) and not isinstance(value, bool)
+            kind = param.get("type")
+            need = None
+            if kind == "integer":
+                ok = is_num and value == int(value)
+                need = "a whole number"
+            elif kind == "number":
+                ok = is_num
+                need = "a number"
+            elif kind == "boolean":
+                ok = isinstance(value, bool)
+                need = "true or false"
+            else:
+                ok = True
+            if ok and param.get("enum") and value not in param["enum"]:
+                ok = False
+                need = "one of " + ", ".join(str(o) for o in param["enum"])
+            elif ok and is_num:
+                lo, hi = param.get("minimum"), param.get("maximum")
+                if lo is not None and value < lo:
+                    ok, need = False, f"at least {lo}"
+                elif hi is not None and value > hi:
+                    ok, need = False, f"at most {hi}"
+            if not ok:
+                problems.append(f"Profile setting {key} is {raw!r}; it must be {need}.")
+        if problems:
+            raise EngineError(
+                " ".join(problems)
+                + " Fix it in the generator's settings and run again."
+            )
+
     def _fetch_input_props(self) -> dict:
         """Fetch the endpoint's OpenAPI schema from the fal models API.
 

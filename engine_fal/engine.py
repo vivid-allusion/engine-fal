@@ -41,6 +41,7 @@ class Engine(FalInputBuilder, FalOutputHandler, RetryPolicy):
 
     def run(self, inputs: list[InputFile]) -> list[OutputFile]:
         self._validate_preflight()
+        self._check_profile_settings()
 
         import fal_client
 
