@@ -18,7 +18,11 @@ class FalInputBuilder:
         self, params: dict, prompt: str, item: InputFile, media_type: str
     ) -> dict:
         props = self._input_props()
-        fal_input = {k: self._coerce_param_value(k, v, props) for k, v in params.items()}
+        fal_input = {
+            k: self._coerce_param_value(k, v, props)
+            for k, v in params.items()
+            if not (v is None or (isinstance(v, str) and not v.strip()))
+        }
         fal_input.pop("prompt_prefix", None)
         fal_input.pop("prompt_suffix", None)
         # fps is generator metadata (frame rate), never a provider input.

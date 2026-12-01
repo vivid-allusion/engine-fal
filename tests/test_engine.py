@@ -630,6 +630,14 @@ class TestBuildFalInput:
             }
         return engine._build_fal_input(params or {}, item.prompt, item, "video")
 
+    def test_blank_params_left_out_real_values_kept(self):
+        item = InputFile(path=Path("b.md"), prompt="p")
+        got = self._build(
+            {"endpoint": "fal-ai/x"}, item,
+            params={"seed": "", "negative_prompt": "  ", "output_format": None, "steps": 0, "flag": False},
+        )
+        assert got == {"steps": 0, "flag": False, "prompt": "p"}
+
     SEEDANCE_SCHEMA = {
         "image": {"type": "string"},
         "reference_images": {"type": "array"},
