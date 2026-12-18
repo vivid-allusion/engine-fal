@@ -76,7 +76,7 @@ class TestMetadata:
         assert meta.API_KEY_ENV_VAR == "FAL_KEY"
 
     def test_api_key_pattern(self):
-        assert meta.API_KEY_PATTERN == r"^[A-Za-z0-9-]{20,}$"
+        assert meta.API_KEY_PATTERN == r"^[A-Za-z0-9-]{20,}(:[A-Za-z0-9-]{20,})?$"
 
     def test_provider_homepage(self):
         assert meta.PROVIDER_HOMEPAGE == "https://fal.ai"

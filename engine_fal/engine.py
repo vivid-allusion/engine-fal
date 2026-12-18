@@ -21,7 +21,7 @@ class Engine(FalInputBuilder, FalOutputHandler, RetryPolicy):
     PROVIDER_NAME: str = "Fal.ai"
     PROVIDER_HOMEPAGE: str = "https://fal.ai"
     API_KEY_ENV_VAR: str = "FAL_KEY"
-    API_KEY_PATTERN: str = r"^[A-Za-z0-9-]{20,}$"
+    API_KEY_PATTERN: str = r"^[A-Za-z0-9-]{20,}(:[A-Za-z0-9-]{20,})?$"
 
     def __init__(
         self,

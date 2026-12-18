@@ -89,7 +89,7 @@ The rules, hard:
 |-------|-------|
 | **Platform** | `fal` |
 | **API key env var** | `FAL_KEY` |
-| **Key pattern** | `^[A-Za-z0-9-]{20,}$` |
+| **Key pattern** | `^[A-Za-z0-9-]{20,}(:[A-Za-z0-9-]{20,})?$` |
 | **Homepage** | https://fal.ai |
 
 ### Engine discovery
