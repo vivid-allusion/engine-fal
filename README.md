@@ -1,13 +1,13 @@
-# engine-fal — Fal.ai Engine for Helmer
+# engine-fal — Fal.ai Engine for the host app
 
-Engine wrapping the [Fal.ai](https://fal.ai) API behind Helmer's uniform
+Engine wrapping the [Fal.ai](https://fal.ai) API behind the Transceiver's uniform
 Engine interface. Generators (studio applications like Image Generator and
 Video Generator) call this Engine instead of importing the Fal SDK directly.
 
 ## Quick Start
 
 ```bash
-# Clone into a Helmer project
+# Clone into a host app project
 git clone https://github.com/vivid-allusion/engine-fal.git \
   .00_TOOLS/GENERATORS/ENGINES/engine-fal/
 
@@ -102,7 +102,7 @@ could not be reached for that endpoint — re-run; it is not a verdict.
 
 ## Contract
 
-See `docs/architecture/ENGINE_CONTRACT.md` in the `helmer-transceiver` repo for the full Engine specification.
+See the Transceiver's engine contract for the full Engine specification.
 
 ## License
 
