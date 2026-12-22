@@ -1,7 +1,9 @@
 """Fal request payload construction and schema shaping.
 """
 
+import functools
 import json
+import ssl
 import urllib.parse
 import urllib.request
 from typing import Any
@@ -9,6 +11,13 @@ from typing import Any
 from .datatypes import EngineError, InputFile
 
 _MODELS_API = "https://api.fal.ai/v1/models"
+
+# fal_client trusts certifi's roots; the system store on a fresh Windows lacks them.
+@functools.lru_cache(maxsize=None)
+def ssl_context() -> ssl.SSLContext:
+    import certifi
+
+    return ssl.create_default_context(cafile=certifi.where())
 
 
 class FalInputBuilder:
@@ -191,7 +200,7 @@ class FalInputBuilder:
         key = self._resolve_api_key()
         if key:
             request.add_header("Authorization", f"Key {key}")
-        with urllib.request.urlopen(request, timeout=10) as response:
+        with urllib.request.urlopen(request, timeout=10, context=ssl_context()) as response:
             payload = json.loads(response.read().decode("utf-8"))
         models = payload.get("models") or []
         if not models:

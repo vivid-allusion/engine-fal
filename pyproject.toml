@@ -6,6 +6,7 @@ requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = [
     "fal-client>=1.0",
+    "certifi",
 ]
 
 [project.optional-dependencies]

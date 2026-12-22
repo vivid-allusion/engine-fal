@@ -38,12 +38,12 @@ class TestConcurrencyKey:
         mock_fal.subscribe = mock_client.subscribe
         progress = []
 
-        def fake_urlretrieve(url, target):
+        def fake_download(url, target):
             Path(target).write_bytes(b"\x89PNG\r\n\x1a\n")
 
         with patch.dict("os.environ", {"FAL_KEY": "test_key_1234567890"}):
             with patch.dict("sys.modules", {"fal_client": mock_fal}):
-                with patch("urllib.request.urlretrieve", fake_urlretrieve):
+                with patch("engine_fal.output_handler._download", fake_download):
                     with patch(
                         "engine_fal.engine.datetime", cls._frozen_datetime()
                     ), patch(

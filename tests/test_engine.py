@@ -12,7 +12,7 @@ import engine_fal.metadata as meta  # noqa: E402
 
 
 def _write_temp(url, filename):
-    """urlretrieve stand-in that really creates the staged file."""
+    """download stand-in that really creates the staged file."""
     Path(filename).write_bytes(b"img-bytes")
     return (None, None)
 
@@ -223,7 +223,7 @@ class TestEngineRun:
                 {"images": [{"url": "https://a.com/ok2.png"}]},
             ]
             with patch.dict("sys.modules", {"fal_client": mock_fal_client}):
-                with patch("urllib.request.urlretrieve", side_effect=_write_temp):
+                with patch("engine_fal.output_handler._download", side_effect=_write_temp):
                     engine = Engine(
                         {"endpoint": "test/model", "media_type": "image"},
                         tmp_path,
@@ -244,7 +244,7 @@ class TestEngineRun:
                 "images": [{"url": "https://example.com/img.png"}]
             }
             with patch.dict("sys.modules", {"fal_client": mock_fal_client}):
-                with patch("urllib.request.urlretrieve") as mock_retrieve:
+                with patch("engine_fal.output_handler._download") as mock_retrieve:
                     mock_retrieve.side_effect = _write_temp
                     engine = Engine(
                         {"endpoint": "test/model", "media_type": "image"},
@@ -266,7 +266,7 @@ class TestEngineRun:
                 "images": [{"url": "https://example.com/img.png"}]
             }
             with patch.dict("sys.modules", {"fal_client": mock_fal_client}):
-                with patch("urllib.request.urlretrieve") as mock_retrieve:
+                with patch("engine_fal.output_handler._download") as mock_retrieve:
                     mock_retrieve.side_effect = _write_temp
                     engine = Engine(
                         {"endpoint": "test/model", "media_type": "image"},
@@ -303,7 +303,7 @@ class TestEngineRun:
                 "images": [{"url": "https://example.com/img.png"}]
             }
             with patch.dict("sys.modules", {"fal_client": mock_fal_client}):
-                with patch("urllib.request.urlretrieve") as mock_retrieve:
+                with patch("engine_fal.output_handler._download") as mock_retrieve:
                     mock_retrieve.side_effect = _write_temp
                     engine = Engine(
                         {"endpoint": "test/model", "media_type": "image"},
@@ -330,7 +330,7 @@ class TestEngineRun:
                 "video": {"url": "https://example.com/out.mp4"}
             }
             with patch.dict("sys.modules", {"fal_client": mock_fal_client}):
-                with patch("urllib.request.urlretrieve") as mock_retrieve:
+                with patch("engine_fal.output_handler._download") as mock_retrieve:
                     mock_retrieve.side_effect = _write_temp
                     engine = Engine(
                         {"endpoint": "test/model", "media_type": "video"},
@@ -366,7 +366,7 @@ class TestEngineRun:
                 "video": {"url": "https://example.com/out.mp4"}
             }
             with patch.dict("sys.modules", {"fal_client": mock_fal_client}):
-                with patch("urllib.request.urlretrieve"):
+                with patch("engine_fal.output_handler._download"):
                     engine = Engine(
                         {"endpoint": "test/model", "media_type": "video"},
                         tmp_path,
@@ -392,7 +392,7 @@ class TestEngineRun:
                 "images": [{"url": "https://a.com/ok.png"}]
             }
             with patch.dict("sys.modules", {"fal_client": mock_fal_client}):
-                with patch("urllib.request.urlretrieve"):
+                with patch("engine_fal.output_handler._download"):
                     engine = Engine(
                         {
                             "endpoint": "test/model",
@@ -418,7 +418,7 @@ class TestEngineRun:
                 "images": [{"url": "https://a.com/ok.png"}]
             }
             with patch.dict("sys.modules", {"fal_client": mock_fal_client}):
-                with patch("urllib.request.urlretrieve"):
+                with patch("engine_fal.output_handler._download"):
                     engine = Engine(
                         {
                             "endpoint": "fal-ai/nano-banana-2/edit",
@@ -722,7 +722,7 @@ class TestBuildFalInput:
                 "video": {"url": "https://example.com/out.mp4"}
             }
             with patch.dict("sys.modules", {"fal_client": mock_fal_client}):
-                with patch("urllib.request.urlretrieve"):
+                with patch("engine_fal.output_handler._download"):
                     engine = Engine(
                         {
                             "endpoint": "bytedance/seedance-2.5/reference-to-video",
@@ -758,7 +758,7 @@ class TestBuildFalInput:
                 "video": {"url": "https://example.com/out.mp4"}
             }
             with patch.dict("sys.modules", {"fal_client": mock_fal_client}):
-                with patch("urllib.request.urlretrieve"):
+                with patch("engine_fal.output_handler._download"):
                     engine = Engine(
                         {
                             "endpoint": "test/model",
@@ -787,7 +787,7 @@ class TestBuildFalInput:
                 "video": {"url": "https://example.com/out.mp4"}
             }
             with patch.dict("sys.modules", {"fal_client": mock_fal_client}):
-                with patch("urllib.request.urlretrieve"):
+                with patch("engine_fal.output_handler._download"):
                     engine = Engine(
                         {
                             "endpoint": "bytedance/seedance-2.5/image-to-video",
@@ -1139,7 +1139,7 @@ class TestRetry:
                 {"images": [{"url": "https://example.com/out.png"}]},
             ]
             with patch.dict("sys.modules", {"fal_client": mock_fal_client}):
-                with patch("urllib.request.urlretrieve", side_effect=_write_temp):
+                with patch("engine_fal.output_handler._download", side_effect=_write_temp):
                     engine = Engine(
                         {
                             "endpoint": "test/model",
@@ -1268,7 +1268,7 @@ class TestOutputNaming:
         assert _output_stem("b", self.TS) == f"{self.TS}-b"
 
     def test_saved_path_replaces_embedded_timestamp(self, tmp_path):
-        with patch("urllib.request.urlretrieve", side_effect=_write_temp):
+        with patch("engine_fal.output_handler._download", side_effect=_write_temp):
             results = self._run_pinned(
                 tmp_path,
                 f"{self.STEM}.md",
@@ -1278,7 +1278,7 @@ class TestOutputNaming:
         assert results[0].path.name == f"{self.NAMED}-0.png"
 
     def test_saved_path_prepends_without_embedded_timestamp(self, tmp_path):
-        with patch("urllib.request.urlretrieve", side_effect=_write_temp):
+        with patch("engine_fal.output_handler._download", side_effect=_write_temp):
             results = self._run_pinned(
                 tmp_path,
                 "b.md",
@@ -1302,7 +1302,7 @@ class TestOutputNaming:
 
     def test_expected_name_equals_saved_name(self, tmp_path):
         """Expected and saved names agree — every site uses ``_output_stem``."""
-        with patch("urllib.request.urlretrieve", side_effect=_write_temp):
+        with patch("engine_fal.output_handler._download", side_effect=_write_temp):
             saved = self._run_pinned(
                 tmp_path,
                 f"{self.STEM}.md",
@@ -1314,7 +1314,7 @@ class TestOutputNaming:
         assert failed[0].expected_path.name == saved[0].path.name
 
     def test_multi_output_suffix_kept_with_embedded_timestamp(self, tmp_path):
-        with patch("urllib.request.urlretrieve", side_effect=_write_temp):
+        with patch("engine_fal.output_handler._download", side_effect=_write_temp):
             results = self._run_pinned(
                 tmp_path,
                 f"{self.STEM}.md",
@@ -1362,7 +1362,7 @@ class TestErrorLog:
             if relative_dir:
                 item_metadata["relative_dir"] = relative_dir
             with patch.dict("sys.modules", {"fal_client": mock_fal_client}):
-                with patch("urllib.request.urlretrieve", side_effect=retrieve):
+                with patch("engine_fal.output_handler._download", side_effect=retrieve):
                     engine = Engine(full_profile, tmp_path)
                     return engine.run(
                         [

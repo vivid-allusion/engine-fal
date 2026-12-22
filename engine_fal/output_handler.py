@@ -7,6 +7,7 @@ secrets masked.
 
 import json
 import re
+import shutil
 import traceback  # noqa: F401 - re-exported for call sites
 import urllib.parse
 import urllib.request
@@ -15,8 +16,17 @@ from pathlib import Path
 from typing import Any
 
 from .datatypes import InputFile
+from .input_builder import ssl_context
 
 _EMBEDDED_TIMESTAMP_RE = re.compile(r"(?<![0-9])[0-9]{6}_[0-9]{6}(?![0-9])")
+
+
+def _download(url: str, target: Path) -> None:
+    context = ssl_context() if url.startswith("https:") else None
+    with urllib.request.urlopen(url, context=context) as response, open(
+        target, "wb"
+    ) as out:
+        shutil.copyfileobj(response, out)
 
 
 def _output_stem(stem: str, ts: str) -> str:
@@ -222,7 +232,7 @@ class FalOutputHandler:
                 dest = dest_dir / f"{named_stem}-{idx}{suffix}{ext}"
                 temp = dest_dir / f".{dest.name}.part"
                 try:
-                    urllib.request.urlretrieve(item, temp)
+                    _download(item, temp)
                 except Exception:
                     temp.unlink(missing_ok=True)
                     raise

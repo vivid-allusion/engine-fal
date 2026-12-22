@@ -56,7 +56,7 @@ def run_engine(profile, out_dir, impl, probe=False, progress=None, n=3, frozen=T
         patch.dict("os.environ", {"FAL_KEY": "test_key"}),
         patch.dict("sys.modules", {"fal_client": mock_fal_client}),
         patch(
-            "urllib.request.urlretrieve",
+            "engine_fal.output_handler._download",
             lambda url, filename: Path(filename).write_bytes(b"img-bytes"),
         ),
     ]
