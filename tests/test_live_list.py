@@ -228,7 +228,7 @@ def test_recordings_script_finds_no_difference_against_our_own_answers(tmp_path)
     (tmp_path / "rec" / "log.tsv").write_text("when\tstatus\n")
     out = run_script(tmp_path / "rec")
     assert out.returncode == 0, out.stdout
-    assert "fal-ai/flux-pro: no recording" in out.stdout
+    assert "fal-ai/recraft-v3: no recording" in out.stdout
 
 
 def test_recordings_script_names_keys_and_the_known_exception(tmp_path):
@@ -237,16 +237,16 @@ def test_recordings_script_names_keys_and_the_known_exception(tmp_path):
     for name in ("list_page_first", "list_page_last", "refused_call"):
         shutil.copy(FIXTURES / f"{name}.json", rec)
     several = load("settings_several")
-    flux_pro = copy.deepcopy(several["models"][1])
-    flux_pro["endpoint_id"] = "fal-ai/flux-pro"
-    several["models"].append(flux_pro)
+    recraft = copy.deepcopy(several["models"][1])
+    recraft["endpoint_id"] = "fal-ai/recraft-v3"
+    several["models"].append(recraft)
     for entry in several["models"]:
         entry["metadata"]["zz_new_key"] = "Words only the provider would write."
     (rec / "settings_several.json").write_text(json.dumps(several))
     out = run_script(rec)
     assert out.returncode == 1
     assert "zz_new_key" in out.stdout
-    assert "fal-ai/flux-pro: refused by the rules, retired model: a known kind" in out.stdout
+    assert "fal-ai/recraft-v3: refused by the rules, retired model: a known kind" in out.stdout
     assert "Words only" not in out.stdout
 
 
