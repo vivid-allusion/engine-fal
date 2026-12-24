@@ -1,0 +1,176 @@
+{
+  "models": [
+    {
+      "endpoint_id": "madeup-ai/old-painter",
+      "metadata": {
+        "display_name": "Old Painter",
+        "category": "text-to-image",
+        "description": "A made-up model for our tests: old painter.",
+        "status": "deprecated",
+        "tags": [
+          "made-up"
+        ],
+        "updated_at": "2026-12-01T09:30:00.000Z",
+        "is_favorited": null,
+        "thumbnail_url": "https://example.invalid/thumb.png",
+        "model_url": "https://example.invalid/model",
+        "date": "2026-11-02T10:00:00.000Z",
+        "highlighted": false,
+        "pinned": false,
+        "license_type": "commercial"
+      },
+      "retires_at": null,
+      "replacement": null,
+      "openapi": {
+        "openapi": "3.1.0",
+        "info": {
+          "title": "Made-up model",
+          "version": "1.0.0",
+          "description": "Settings we wrote for our tests.",
+          "x-fal-metadata": {
+            "endpointId": "madeup-ai/old-painter",
+            "category": "made-up",
+            "playgroundUrl": "https://example.invalid/play",
+            "documentationUrl": "https://example.invalid/docs",
+            "about": "Our own words."
+          }
+        },
+        "servers": [
+          {
+            "url": "https://queue.example.invalid"
+          }
+        ],
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "paths": {
+          "/madeup-ai/old-painter": {
+            "post": {
+              "requestBody": {
+                "required": true,
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/MadeUpInput"
+                    }
+                  }
+                }
+              },
+              "responses": {
+                "200": {
+                  "description": "Queued."
+                }
+              }
+            }
+          },
+          "/madeup-ai/old-painter/requests/{request_id}": {
+            "get": {
+              "responses": {
+                "200": {
+                  "description": "Result."
+                }
+              }
+            }
+          },
+          "/madeup-ai/old-painter/requests/{request_id}/status": {
+            "get": {
+              "responses": {
+                "200": {
+                  "description": "Status."
+                }
+              }
+            }
+          },
+          "/madeup-ai/old-painter/requests/{request_id}/cancel": {
+            "put": {
+              "responses": {
+                "200": {
+                  "description": "Cancelled."
+                }
+              }
+            }
+          }
+        },
+        "components": {
+          "securitySchemes": {
+            "apiKeyAuth": {
+              "type": "apiKey",
+              "in": "header",
+              "name": "Authorization"
+            }
+          },
+          "schemas": {
+            "MadeUpInput": {
+              "type": "object",
+              "title": "MadeUpInput",
+              "properties": {
+                "prompt": {
+                  "type": "string",
+                  "title": "Prompt"
+                },
+                "num_images": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4,
+                  "default": 1,
+                  "title": "Count"
+                }
+              },
+              "required": [
+                "prompt"
+              ],
+              "x-fal-order-properties": [
+                "prompt",
+                "num_images"
+              ]
+            },
+            "MadeUpOutput": {
+              "type": "object",
+              "title": "MadeUpOutput",
+              "properties": {
+                "video": {
+                  "$ref": "#/components/schemas/File"
+                }
+              }
+            },
+            "File": {
+              "type": "object",
+              "title": "File",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "title": "Url"
+                }
+              }
+            },
+            "Size": {
+              "type": "object",
+              "title": "Size",
+              "properties": {
+                "width": {
+                  "type": "integer"
+                },
+                "height": {
+                  "type": "integer"
+                }
+              }
+            },
+            "QueueStatus": {
+              "type": "object",
+              "title": "QueueStatus",
+              "properties": {
+                "status": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "next_cursor": null,
+  "has_more": false
+}

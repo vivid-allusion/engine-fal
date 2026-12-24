@@ -1,0 +1,6 @@
+{
+  "error": {
+    "type": "validation_error",
+    "message": "Our made-up words for a refused request."
+  }
+}

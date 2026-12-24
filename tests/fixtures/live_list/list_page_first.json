@@ -1,0 +1,141 @@
+{
+  "models": [
+    {
+      "endpoint_id": "madeup-ai/still-maker",
+      "metadata": {
+        "display_name": "Still Maker",
+        "category": "text-to-image",
+        "description": "A made-up model for our tests: still maker.",
+        "status": "active",
+        "tags": [
+          "made-up"
+        ],
+        "updated_at": "2026-12-01T09:30:00.000Z",
+        "is_favorited": null,
+        "thumbnail_url": "https://example.invalid/thumb.png",
+        "model_url": "https://example.invalid/model",
+        "date": "2026-11-02T10:00:00.000Z",
+        "highlighted": false,
+        "pinned": false,
+        "kind": "inference",
+        "license_type": "commercial"
+      },
+      "retires_at": null,
+      "replacement": null
+    },
+    {
+      "endpoint_id": "madeup-ai/picture-mixer",
+      "metadata": {
+        "display_name": "Picture [b]Mixer[/b]\nsecond line",
+        "category": "image-to-image",
+        "description": "A made-up model for our tests: picture [b]mixer[/b]\nsecond line.",
+        "status": "active",
+        "tags": [
+          "made-up"
+        ],
+        "updated_at": "2026-12-01T09:30:00.000Z",
+        "is_favorited": null,
+        "thumbnail_url": "https://example.invalid/thumb.png",
+        "model_url": "https://example.invalid/model",
+        "date": "2026-11-02T10:00:00.000Z",
+        "highlighted": false,
+        "pinned": false,
+        "kind": "inference"
+      },
+      "retires_at": null,
+      "replacement": null
+    },
+    {
+      "endpoint_id": "madeup-ai/frame-mover",
+      "metadata": {
+        "display_name": "Frame Mover",
+        "category": "image-to-video",
+        "description": "A made-up model for our tests: frame mover.",
+        "status": "active",
+        "tags": [
+          "made-up"
+        ],
+        "updated_at": "2026-12-01T09:30:00.000Z",
+        "is_favorited": null,
+        "thumbnail_url": "https://example.invalid/thumb.png",
+        "model_url": "https://example.invalid/model",
+        "date": "2026-11-02T10:00:00.000Z",
+        "highlighted": false,
+        "pinned": false,
+        "license_type": "commercial"
+      },
+      "retires_at": "2027-02-01T08:00:00.000Z",
+      "replacement": "madeup-ai/frame-mover-2"
+    },
+    {
+      "endpoint_id": "madeup-ai/tutor",
+      "metadata": {
+        "display_name": "Tutor",
+        "category": "training",
+        "description": "A made-up model for our tests: tutor.",
+        "status": "active",
+        "tags": [
+          "made-up"
+        ],
+        "updated_at": "2026-12-01T09:30:00.000Z",
+        "is_favorited": null,
+        "thumbnail_url": "https://example.invalid/thumb.png",
+        "model_url": "https://example.invalid/model",
+        "date": "2026-11-02T10:00:00.000Z",
+        "highlighted": false,
+        "pinned": false,
+        "kind": "training",
+        "license_type": "commercial"
+      },
+      "retires_at": null,
+      "replacement": null
+    },
+    {
+      "endpoint_id": "madeup-ai/old-painter",
+      "metadata": {
+        "display_name": "Old Painter",
+        "category": "text-to-image",
+        "description": "A made-up model for our tests: old painter.",
+        "status": "deprecated",
+        "tags": [
+          "made-up"
+        ],
+        "updated_at": "2026-12-01T09:30:00.000Z",
+        "is_favorited": null,
+        "thumbnail_url": "https://example.invalid/thumb.png",
+        "model_url": "https://example.invalid/model",
+        "date": "2026-11-02T10:00:00.000Z",
+        "highlighted": false,
+        "pinned": false
+      },
+      "retires_at": null,
+      "replacement": null
+    },
+    {
+      "endpoint_id": "../madeup-ai/escape",
+      "metadata": {
+        "display_name": "Escape",
+        "category": "text-to-image",
+        "description": "A made-up model for our tests: escape.",
+        "status": "active",
+        "tags": [
+          "made-up"
+        ],
+        "updated_at": "2026-12-01T09:30:00.000Z",
+        "is_favorited": null,
+        "thumbnail_url": "https://example.invalid/thumb.png",
+        "model_url": "https://example.invalid/model",
+        "date": "2026-11-02T10:00:00.000Z",
+        "highlighted": false,
+        "pinned": false
+      },
+      "retires_at": null,
+      "replacement": null
+    }
+  ],
+  "next_cursor": "Mg",
+  "has_more": true,
+  "ordering": {
+    "sort": "recent"
+  }
+}

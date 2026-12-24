@@ -1,0 +1,186 @@
+"""fal's live list and one model's settings, from made-up answers only."""
+
+import copy
+import datetime as dt
+import json
+import shutil
+import subprocess
+import sys
+import urllib.parse
+from pathlib import Path
+
+import pytest
+
+from engine_fal import live_list as L
+
+FIXTURES = Path(__file__).parent / "fixtures" / "live_list"
+SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "check_live_recordings.py"
+NOW = dt.datetime(2026, 12, 24, 12, 0, tzinfo=dt.timezone.utc)
+
+
+def load(name):
+    return json.loads((FIXTURES / f"{name}.json").read_text())
+
+
+class Getter:
+    def __init__(self, *answers):
+        self.answers, self.urls = list(answers), []
+
+    def __call__(self, url):
+        self.urls.append(url)
+        status, body = self.answers.pop(0)
+        return status, body if isinstance(body, bytes) else json.dumps(body).encode()
+
+    def query(self, i):
+        return urllib.parse.parse_qs(urllib.parse.urlsplit(self.urls[i]).query)
+
+
+def settings(name, endpoint, status=200, body=None):
+    get = Getter((status, load(name) if body is None else body))
+    return L.fetch_settings(endpoint, get, now=NOW), get
+
+
+def test_plain_data():
+    assert L.MODELS_URL == "https://api.fal.ai/v1/models"
+    assert L.MIN_INTERVAL_SECONDS == 3600 and L.MAX_LIST_REQUESTS == 10
+    assert L.TEST_MODEL == "fal-ai/flux/schnell"
+    assert len(L.KIND_TABLE) == 11 and set(L.KIND_TABLE.values()) == {"IMG", "VID", "AUD"}
+
+
+def test_list_follows_the_cursor_and_keeps_only_offered_models():
+    get = Getter((200, load("list_page_first")), (200, load("list_page_last")))
+    rows = L.fetch_list(get, now=NOW)
+    assert {r["endpoint"]: r["category"] for r in rows} == {
+        "madeup-ai/still-maker": "IMG", "madeup-ai/picture-mixer": "IMG",
+        "madeup-ai/frame-mover": "VID", "madeup-ai/voice-box": "AUD"}
+    assert get.query(0)["limit"] == ["500"] and get.query(0)["sort"] == ["recent"]
+    assert get.query(1)["cursor"] == ["Mg"]
+    mixer = next(r for r in rows if r["endpoint"] == "madeup-ai/picture-mixer")
+    assert mixer["label"] == "Picture bMixer/b second line" and mixer["platform"] == "fal"
+
+
+def test_list_stops_at_a_null_cursor_even_with_has_more():
+    page = load("list_page_first")
+    page["next_cursor"] = None
+    get = Getter((200, page))
+    assert len(L.fetch_list(get, now=NOW)) == 3 and len(get.urls) == 1
+
+
+def test_list_that_never_ends_stops_after_ten_requests():
+    get = Getter(*[(200, load("list_page_first"))] * 20)
+    with pytest.raises(L.LiveListError):
+        L.fetch_list(get, now=NOW)
+    assert len(get.urls) == 10
+
+
+@pytest.mark.parametrize("answers", [
+    [(200, b"{half")],
+    [(200, load("list_page_first")), (400, load("refused_call"))],
+    [(404, load("not_found"))],
+])
+def test_broken_half_or_refused_list_raises(answers):
+    with pytest.raises(L.LiveListError):
+        L.fetch_list(Getter(*answers), now=NOW)
+
+
+def test_429_raises_with_its_status():
+    for read in (lambda g: L.fetch_list(g, now=NOW), lambda g: L.fetch_settings("madeup-ai/clip-maker", g, now=NOW)):
+        with pytest.raises(L.LiveListError) as caught:
+            read(Getter((429, load("rate_limited"))))
+        assert caught.value.status == 429
+
+
+def test_settings_of_a_video_model_whose_document_names_another_id():
+    result, get = settings("settings_video", "madeup-ai/clip-maker")
+    assert get.query(0) == {"endpoint_id": ["madeup-ai/clip-maker"], "expand": ["openapi-3.0"]}
+    assert result["general"] == {"prompt_param": "prompt", "image_url_param": "image_url",
+                                 "slots": ["end_image_url"], "duration_param_name": "duration"}
+    p = result["params"]
+    assert set(p) == {"duration", "num_frames", "guidance_scale", "aspect_ratio", "enable_safety_checker", "seed"}
+    assert p["num_frames"] == {"label": "Frames", "type": "integer", "default": 64, "min": 16, "max": 128, "optional": True}
+    assert [o["value"] for o in p["aspect_ratio"]["options"]] == ["16:9", "9:16", "1:1"]
+    assert p["enable_safety_checker"]["default"] is True
+
+
+def test_settings_of_a_speech_model_take_text_as_the_words():
+    result, _ = settings("settings_speech", "madeup-ai/voice-box")
+    assert result["general"] == {"prompt_param": "text"}
+    assert result["params"]["speed"]["min"] == 0.5
+
+
+@pytest.mark.parametrize("name, endpoint, named", [
+    ("settings_retired", "madeup-ai/faded-voice", "madeup-ai/voice-box"),
+    ("settings_deprecated_no_date", "madeup-ai/old-painter", None),
+    ("settings_several", "madeup-ai/old-painter", None),
+    ("settings_active_past", "madeup-ai/ended-clip", None),
+    ("settings_no_entry", "madeup-ai/clip-maker", None),
+    ("settings_openapi_error", "madeup-ai/broken-doc", None),
+    ("settings_unmappable", "madeup-ai/shaper", None),
+    ("settings_video", "madeup-ai/someone-else", None),
+])
+def test_refusals_are_one_sentence(name, endpoint, named):
+    result, _ = settings(name, endpoint)
+    assert isinstance(result, str) and "\n" not in result and "made-up words" not in result
+    assert (named in result) if named else ("voice-box" not in result)
+
+
+def test_a_404_is_refused():
+    result, _ = settings("not_found", "madeup-ai/clip-maker", status=404)
+    assert isinstance(result, str)
+
+
+def test_a_replacement_that_fails_the_pattern_is_not_named():
+    body = load("settings_retired")
+    body["models"][0]["replacement"] = "https://evil.example/x"
+    result, _ = settings("settings_retired", "madeup-ai/faded-voice", body=body)
+    assert isinstance(result, str) and "evil" not in result
+
+
+@pytest.mark.parametrize("name", ["settings_active_future", "settings_active_unreadable"])
+def test_active_with_a_date_to_come_or_unreadable_gets_settings(name):
+    result, _ = settings(name, "madeup-ai/frame-mover")
+    assert result["general"]["image_url_param"] == "image_url"
+
+
+@pytest.mark.parametrize("endpoint", ["../../etc/passwd", "https://evil.example/x", "madeup-ai/x?y=z"])
+def test_an_id_that_fails_the_pattern_asks_nothing(endpoint):
+    get = Getter()
+    assert isinstance(L.fetch_settings(endpoint, get, now=NOW), str) and get.urls == []
+
+
+def test_every_request_goes_to_the_one_address():
+    get = Getter((200, load("list_page_first")), (200, load("list_page_last")), (200, load("settings_video")))
+    L.fetch_list(get, now=NOW)
+    L.fetch_settings("madeup-ai/clip-maker", get, now=NOW)
+    assert {u.split("?")[0] for u in get.urls} == {L.MODELS_URL}
+
+
+def run_script(folder):
+    return subprocess.run([sys.executable, "-I", str(SCRIPT), str(folder)], capture_output=True, text=True, timeout=60)
+
+
+def test_recordings_script_finds_no_difference_against_our_own_answers(tmp_path):
+    shutil.copytree(FIXTURES, tmp_path / "rec")
+    (tmp_path / "rec" / "log.tsv").write_text("when\tstatus\n")
+    out = run_script(tmp_path / "rec")
+    assert out.returncode == 0, out.stdout
+    assert "fal-ai/flux-pro: no recording" in out.stdout
+
+
+def test_recordings_script_names_keys_and_the_known_exception(tmp_path):
+    rec = tmp_path / "rec"
+    rec.mkdir()
+    for name in ("list_page_first", "list_page_last", "refused_call"):
+        shutil.copy(FIXTURES / f"{name}.json", rec)
+    several = load("settings_several")
+    flux_pro = copy.deepcopy(several["models"][1])
+    flux_pro["endpoint_id"] = "fal-ai/flux-pro"
+    several["models"].append(flux_pro)
+    for entry in several["models"]:
+        entry["metadata"]["zz_new_key"] = "Words only the provider would write."
+    (rec / "settings_several.json").write_text(json.dumps(several))
+    out = run_script(rec)
+    assert out.returncode == 1
+    assert "zz_new_key" in out.stdout
+    assert "fal-ai/flux-pro: refused by the rules, retired model: the known exception" in out.stdout
+    assert "Words only" not in out.stdout

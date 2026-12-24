@@ -1,0 +1,176 @@
+{
+  "models": [
+    {
+      "endpoint_id": "madeup-ai/faded-voice",
+      "metadata": {
+        "display_name": "Faded Voice",
+        "category": "text-to-speech",
+        "description": "A made-up model for our tests: faded voice.",
+        "status": "deprecated",
+        "tags": [
+          "made-up"
+        ],
+        "updated_at": "2026-12-01T09:30:00.000Z",
+        "is_favorited": null,
+        "thumbnail_url": "https://example.invalid/thumb.png",
+        "model_url": "https://example.invalid/model",
+        "date": "2026-11-02T10:00:00.000Z",
+        "highlighted": false,
+        "pinned": false,
+        "kind": "inference"
+      },
+      "retires_at": "2026-12-18T08:00:00.000Z",
+      "replacement": "madeup-ai/voice-box",
+      "openapi": {
+        "openapi": "3.1.0",
+        "info": {
+          "title": "Made-up model",
+          "version": "1.0.0",
+          "description": "Settings we wrote for our tests.",
+          "x-fal-metadata": {
+            "endpointId": "madeup-ai/faded-voice",
+            "category": "made-up",
+            "playgroundUrl": "https://example.invalid/play",
+            "documentationUrl": "https://example.invalid/docs",
+            "about": "Our own words."
+          }
+        },
+        "servers": [
+          {
+            "url": "https://queue.example.invalid"
+          }
+        ],
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "paths": {
+          "/madeup-ai/faded-voice": {
+            "post": {
+              "requestBody": {
+                "required": true,
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/MadeUpInput"
+                    }
+                  }
+                }
+              },
+              "responses": {
+                "200": {
+                  "description": "Queued."
+                }
+              }
+            }
+          },
+          "/madeup-ai/faded-voice/requests/{request_id}": {
+            "get": {
+              "responses": {
+                "200": {
+                  "description": "Result."
+                }
+              }
+            }
+          },
+          "/madeup-ai/faded-voice/requests/{request_id}/status": {
+            "get": {
+              "responses": {
+                "200": {
+                  "description": "Status."
+                }
+              }
+            }
+          },
+          "/madeup-ai/faded-voice/requests/{request_id}/cancel": {
+            "put": {
+              "responses": {
+                "200": {
+                  "description": "Cancelled."
+                }
+              }
+            }
+          }
+        },
+        "components": {
+          "securitySchemes": {
+            "apiKeyAuth": {
+              "type": "apiKey",
+              "in": "header",
+              "name": "Authorization"
+            }
+          },
+          "schemas": {
+            "MadeUpInput": {
+              "type": "object",
+              "title": "MadeUpInput",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "title": "Text"
+                },
+                "speed": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 2,
+                  "default": 1,
+                  "title": "Speed"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "x-fal-order-properties": [
+                "text",
+                "speed"
+              ]
+            },
+            "MadeUpOutput": {
+              "type": "object",
+              "title": "MadeUpOutput",
+              "properties": {
+                "video": {
+                  "$ref": "#/components/schemas/File"
+                }
+              }
+            },
+            "File": {
+              "type": "object",
+              "title": "File",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "title": "Url"
+                }
+              }
+            },
+            "Size": {
+              "type": "object",
+              "title": "Size",
+              "properties": {
+                "width": {
+                  "type": "integer"
+                },
+                "height": {
+                  "type": "integer"
+                }
+              }
+            },
+            "QueueStatus": {
+              "type": "object",
+              "title": "QueueStatus",
+              "properties": {
+                "status": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "next_cursor": null,
+  "has_more": false
+}

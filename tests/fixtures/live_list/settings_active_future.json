@@ -1,0 +1,250 @@
+{
+  "models": [
+    {
+      "endpoint_id": "madeup-ai/frame-mover",
+      "metadata": {
+        "display_name": "Frame Mover",
+        "category": "image-to-video",
+        "description": "A made-up model for our tests: frame mover.",
+        "status": "active",
+        "tags": [
+          "made-up"
+        ],
+        "updated_at": "2026-12-01T09:30:00.000Z",
+        "is_favorited": null,
+        "thumbnail_url": "https://example.invalid/thumb.png",
+        "model_url": "https://example.invalid/model",
+        "date": "2026-11-02T10:00:00.000Z",
+        "highlighted": false,
+        "pinned": false,
+        "license_type": "commercial"
+      },
+      "retires_at": "2027-02-01T08:00:00.000Z",
+      "replacement": "madeup-ai/frame-mover-2",
+      "openapi": {
+        "openapi": "3.1.0",
+        "info": {
+          "title": "Made-up model",
+          "version": "1.0.0",
+          "description": "Settings we wrote for our tests.",
+          "x-fal-metadata": {
+            "endpointId": "madeup-ai/frame-mover",
+            "category": "made-up",
+            "playgroundUrl": "https://example.invalid/play",
+            "documentationUrl": "https://example.invalid/docs",
+            "about": "Our own words."
+          }
+        },
+        "servers": [
+          {
+            "url": "https://queue.example.invalid"
+          }
+        ],
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "paths": {
+          "/madeup-ai/frame-mover": {
+            "post": {
+              "requestBody": {
+                "required": true,
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/MadeUpInput"
+                    }
+                  }
+                }
+              },
+              "responses": {
+                "200": {
+                  "description": "Queued."
+                }
+              }
+            }
+          },
+          "/madeup-ai/frame-mover/requests/{request_id}": {
+            "get": {
+              "responses": {
+                "200": {
+                  "description": "Result."
+                }
+              }
+            }
+          },
+          "/madeup-ai/frame-mover/requests/{request_id}/status": {
+            "get": {
+              "responses": {
+                "200": {
+                  "description": "Status."
+                }
+              }
+            }
+          },
+          "/madeup-ai/frame-mover/requests/{request_id}/cancel": {
+            "put": {
+              "responses": {
+                "200": {
+                  "description": "Cancelled."
+                }
+              }
+            }
+          }
+        },
+        "components": {
+          "securitySchemes": {
+            "apiKeyAuth": {
+              "type": "apiKey",
+              "in": "header",
+              "name": "Authorization"
+            }
+          },
+          "schemas": {
+            "MadeUpInput": {
+              "type": "object",
+              "title": "MadeUpInput",
+              "properties": {
+                "prompt": {
+                  "type": "string",
+                  "title": "Prompt",
+                  "description": "What to show."
+                },
+                "image_url": {
+                  "type": "string",
+                  "title": "Start Picture",
+                  "description": "The first frame."
+                },
+                "end_image_url": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "End Picture"
+                },
+                "duration": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "5",
+                        "10"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": "5",
+                  "title": "Duration"
+                },
+                "num_frames": {
+                  "type": "integer",
+                  "minimum": 16,
+                  "maximum": 128,
+                  "default": 64,
+                  "title": "Frames"
+                },
+                "guidance_scale": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 12,
+                  "default": 4.5,
+                  "title": "Guidance"
+                },
+                "aspect_ratio": {
+                  "type": "string",
+                  "enum": [
+                    "16:9",
+                    "9:16",
+                    "1:1"
+                  ],
+                  "default": "16:9",
+                  "title": "Aspect Ratio"
+                },
+                "enable_safety_checker": {
+                  "type": "boolean",
+                  "default": true,
+                  "title": "Safety Checker"
+                },
+                "seed": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Seed"
+                }
+              },
+              "required": [
+                "prompt",
+                "image_url"
+              ],
+              "x-fal-order-properties": [
+                "prompt",
+                "image_url",
+                "end_image_url",
+                "duration",
+                "num_frames",
+                "guidance_scale",
+                "aspect_ratio",
+                "enable_safety_checker",
+                "seed"
+              ]
+            },
+            "MadeUpOutput": {
+              "type": "object",
+              "title": "MadeUpOutput",
+              "properties": {
+                "video": {
+                  "$ref": "#/components/schemas/File"
+                }
+              }
+            },
+            "File": {
+              "type": "object",
+              "title": "File",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "title": "Url"
+                }
+              }
+            },
+            "Size": {
+              "type": "object",
+              "title": "Size",
+              "properties": {
+                "width": {
+                  "type": "integer"
+                },
+                "height": {
+                  "type": "integer"
+                }
+              }
+            },
+            "QueueStatus": {
+              "type": "object",
+              "title": "QueueStatus",
+              "properties": {
+                "status": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "next_cursor": null,
+  "has_more": false
+}

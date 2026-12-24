@@ -1,0 +1,6 @@
+{
+  "error": {
+    "type": "rate_limited",
+    "message": "Our made-up words for too many requests."
+  }
+}

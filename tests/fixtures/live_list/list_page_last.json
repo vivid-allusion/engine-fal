@@ -1,0 +1,53 @@
+{
+  "models": [
+    {
+      "endpoint_id": "madeup-ai/voice-box",
+      "metadata": {
+        "display_name": "Voice Box",
+        "category": "text-to-speech",
+        "description": "A made-up model for our tests: voice box.",
+        "status": "active",
+        "tags": [
+          "made-up"
+        ],
+        "updated_at": "2026-12-01T09:30:00.000Z",
+        "is_favorited": null,
+        "thumbnail_url": "https://example.invalid/thumb.png",
+        "model_url": "https://example.invalid/model",
+        "date": "2026-11-02T10:00:00.000Z",
+        "highlighted": false,
+        "pinned": false,
+        "kind": "inference",
+        "license_type": "commercial"
+      },
+      "retires_at": null,
+      "replacement": null
+    },
+    {
+      "endpoint_id": "madeup-ai/ended-clip",
+      "metadata": {
+        "display_name": "Ended Clip",
+        "category": "text-to-video",
+        "description": "A made-up model for our tests: ended clip.",
+        "status": "active",
+        "tags": [
+          "made-up"
+        ],
+        "updated_at": "2026-12-01T09:30:00.000Z",
+        "is_favorited": null,
+        "thumbnail_url": "https://example.invalid/thumb.png",
+        "model_url": "https://example.invalid/model",
+        "date": "2026-11-02T10:00:00.000Z",
+        "highlighted": false,
+        "pinned": false
+      },
+      "retires_at": "2026-12-18T08:00:00.000Z",
+      "replacement": "madeup-ai/frame-mover"
+    }
+  ],
+  "next_cursor": null,
+  "has_more": false,
+  "ordering": {
+    "sort": "recent"
+  }
+}
