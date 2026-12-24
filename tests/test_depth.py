@@ -42,7 +42,7 @@ def test_depth_toml_shape(name):
     d = tomllib.loads((DEPTH / name).read_text())
     assert (d["category"], d["platform"]) == ("DEPTH", "fal")
     assert d["label"].strip()
-    assert d["general"] == {"image_url_param": "image_url", "send_prompt": False}
+    assert d["general"] == {"image_url_param": "image_url", "send_prompt": False, "prompt_optional": True}
     assert d["pricing"]["currency"] == "USD" and d["pricing"]["note"]
     params = d.get("params", {})
     assert not params.get("depth_and_normal", {}).get("default")

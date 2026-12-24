@@ -5,6 +5,9 @@ platform = "fal"
 endpoint = "google/gemini-3.8-flash-tts"
 description = "Gemini 3.8 Flash TTS on fal \u2014 speaks the Markdown file\u2019s words (line 1 onward) aloud and saves the sound file."
 
+[general]
+prompt_optional = true
+
 # UNRENDERABLE: speakers turns
 [params.enable_safety_checker]
 label = "Enable Safety Checker"

@@ -11,6 +11,7 @@ currency = "USD"
 note = "fal list price: $0.01 per ensemble member (default 1 member = $0.01; 10 members = $0.10)."
 
 [general]
+prompt_optional = true
 image_url_param = "image_url"
 send_prompt = false
 

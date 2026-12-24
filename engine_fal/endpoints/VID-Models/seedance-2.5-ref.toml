@@ -11,6 +11,7 @@ currency = "USD"
 note = "Token-based billing: tokens = (height * width * duration * 24) / 1024, charged at $0.0214 per 1000 tokens for 480p and 720p ($0.0234 for 1080p). Approximate 16:9 rates: $0.2205/s (480p), $0.4730/s (720p), $1.164/s (1080p)."
 
 [general]
+prompt_optional = true
 image_url_param = "image_urls"
 duration_type = "seconds"
 duration_param_name = "duration"

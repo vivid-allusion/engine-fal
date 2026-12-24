@@ -5,6 +5,9 @@ platform = "fal"
 endpoint = "elevenlabs/music/v2.5"
 description = "ElevenLabs Music v2.5 on fal \u2014 makes music from the Markdown file\u2019s words (line 1 onward) and saves the sound file."
 
+[general]
+prompt_optional = true
+
 # UNRENDERABLE: composition_plan
 
 [params.music_length_ms]

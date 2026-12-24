@@ -3,6 +3,7 @@
 import copy
 import datetime as dt
 import http.client
+import importlib.util
 import json
 import shutil
 import subprocess
@@ -318,3 +319,44 @@ def test_a_setting_keeps_its_description_cleaned():
     assert p["steps"] == {"label": "Steps", "type": "integer", "description": "How many steps to take.", "optional": True}
     assert "description" not in p["seed"] and "description" not in p["blank"]
     assert p["long"]["description"] == ("Word " * 100)[:L.MAX_TEXT]
+
+
+def check_7_output(monkeypatch, capsys, ours, recorded):
+    spec = importlib.util.spec_from_file_location("check_live_recordings", SCRIPT)
+    script = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(script)
+    monkeypatch.setattr(script, "shipped", lambda: ours)
+    entries = []
+    for endpoint, props in recorded.items():
+        body = {"models": [{"endpoint_id": endpoint, "metadata": {"category": "text-to-audio"}, "openapi": {
+            "paths": {
+                f"/{endpoint}": {"post": {"requestBody": {"content": {"application/json": {"schema": {"$ref": "#/components/schemas/In"}}}}}},
+                f"/{endpoint}/requests/{{request_id}}": {"get": {"responses": {"200": {"content": {"application/json": {"schema": {"$ref": "#/components/schemas/Out"}}}}}}}},
+            "components": {"schemas": {
+                "In": {"type": "object", "properties": props, "required": [], "x-fal-order-properties": list(props)},
+                "Out": {"type": "object", "properties": {"audio": FILE}},
+                "File": {"type": "object", "properties": {"url": S}}}}}}]}
+        entries.append(body["models"][0])
+    count = script.check_7(entries)
+    return count, capsys.readouterr().out
+
+
+def test_check_7_leaves_duration_type_out_and_knows_lines_by_model_and_key(monkeypatch, capsys):
+    ours = {
+        "madeup-ai/plain": {"prompt_optional": True, "duration_type": "seconds"},
+        "fal-ai/mmaudio-v2": {"empty_prompt": "", "prompt_optional": False, "returns_video": True},
+    }
+    count, out = check_7_output(monkeypatch, capsys, ours, {"madeup-ai/plain": {"prompt": SN}, "fal-ai/mmaudio-v2": {"prompt": SN}})
+    assert count == 0, out
+    assert "duration_type" not in out
+
+
+def test_check_7_still_counts_another_key_on_a_known_model_and_a_missing_key_elsewhere(monkeypatch, capsys):
+    ours = {
+        "madeup-ai/plain": {},
+        "fal-ai/mmaudio-v2": {"send_prompt": False},
+    }
+    count, out = check_7_output(monkeypatch, capsys, ours, {"madeup-ai/plain": {"prompt": SN}, "fal-ai/mmaudio-v2": {"prompt": SN}})
+    assert count == 2, out
+    assert "madeup-ai/plain: [general] differs in prompt_optional" in out
+    assert "send_prompt" in out

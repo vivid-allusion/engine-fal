@@ -6,6 +6,7 @@ endpoint = "fal-ai/minimax/voice-clone"
 description = "MiniMax Voice Cloning on fal \u2014 speaks the Markdown file\u2019s words (line 1 onward) aloud and saves the sound file."
 
 [general]
+prompt_optional = true
 prompt_param = "text"
 image_url_param = "audio_url"
 

@@ -5,6 +5,9 @@ platform = "fal"
 endpoint = "mureka/v9/generate/song"
 description = "Mureka 9 Song on fal \u2014 makes music from the Markdown file\u2019s words (line 1 onward) and saves the sound file."
 
+[general]
+prompt_optional = true
+
 # UNRENDERABLE: styles
 
 [params.vocal_id]

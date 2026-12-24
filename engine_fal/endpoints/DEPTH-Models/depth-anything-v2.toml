@@ -11,5 +11,6 @@ currency = "USD"
 note = "fal list price: $0 per compute second."
 
 [general]
+prompt_optional = true
 image_url_param = "image_url"
 send_prompt = false
