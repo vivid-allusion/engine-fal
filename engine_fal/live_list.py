@@ -176,7 +176,9 @@ def _param(key, shape, required):
 
 
 def _output_schema(doc):
-    for operations in (doc.get("paths") or {}).values():
+    for path, operations in (doc.get("paths") or {}).items():
+        if path.endswith("/status"):
+            continue
         get = operations.get("get") if isinstance(operations, dict) else None
         if not isinstance(get, dict):
             continue

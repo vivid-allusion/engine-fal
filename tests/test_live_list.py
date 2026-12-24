@@ -113,9 +113,11 @@ def made_up(category, props, required=(), output=None, order=None):
     body = {"models": [{"endpoint_id": "madeup-ai/x", "metadata": {"category": category}, "openapi": {
         "paths": {
             "/madeup-ai/x": {"post": {"requestBody": {"content": {"application/json": {"schema": {"$ref": "#/components/schemas/In"}}}}}},
+            "/madeup-ai/x/requests/{request_id}/status": {"get": {"responses": {"200": {"content": {"application/json": {"schema": {"$ref": "#/components/schemas/QueueStatus"}}}}}}},
             "/madeup-ai/x/requests/{request_id}": {"get": {"responses": {"200": {"content": {"application/json": {"schema": {"$ref": "#/components/schemas/Out"}}}}}}}},
         "components": {"schemas": {
             "In": {"type": "object", "properties": props, "required": list(required), "x-fal-order-properties": order or list(props)},
+            "QueueStatus": {"type": "object", "properties": {"status": S, "request_id": S}},
             "Out": {"type": "object", "properties": output or {"video": FILE}},
             "File": {"type": "object", "properties": {"url": S}}}}}}]}
     return L.fetch_settings("madeup-ai/x", Getter((200, body)), now=NOW)["general"]
