@@ -691,6 +691,14 @@ class TestBuildFalInput:
         payload = self._build(profile, item)
         assert payload["image_url"] == "https://x.com/a.jpg"
 
+    def test_unnamed_reference_refused_when_model_has_only_slots(self):
+        profile = {"endpoint": "test/model", "slots": ["audio_url"]}
+        item = InputFile(
+            path=Path("b.md"), prompt="p", reference_urls=["https://x.com/a.wav"]
+        )
+        with pytest.raises(EngineError, match="slots: audio_url"):
+            self._build(profile, item)
+
     def test_named_slots_route_to_own_keys(self):
         profile = {"endpoint": "test/model"}
         item = InputFile(

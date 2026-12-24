@@ -50,6 +50,13 @@ class FalInputBuilder:
         elif end_key and len(item.reference_urls) == 2:
             fal_input[ref_key], fal_input[end_key] = item.reference_urls
         elif item.reference_urls:
+            slots = self._profile.get("slots")
+            if (slots and not self._profile.get("image_url_param")
+                    and not self._profile.get("reference_param") and "image_url" not in props):
+                raise EngineError(
+                    "This model takes no main reference; put it in one of its slots: "
+                    + ", ".join(slots) + "."
+                )
             if self._profile.get("reference_param_multi", False):
                 fal_input[ref_key] = list(item.reference_urls)
             else:
