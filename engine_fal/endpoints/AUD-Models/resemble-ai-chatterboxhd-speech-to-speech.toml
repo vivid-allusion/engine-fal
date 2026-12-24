@@ -6,6 +6,7 @@ endpoint = "resemble-ai/chatterboxhd/speech-to-speech"
 description = "Chatterbox HD Speech to Speech on fal — says the speech in the Markdown’s recording again in another voice and saves the sound file."
 
 [general]
+slot_scalar = ["target_voice_audio_url"]
 image_url_param = "source_audio_url"
 slots = ["target_voice_audio_url"]
 send_prompt = false

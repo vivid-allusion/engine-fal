@@ -6,6 +6,7 @@ endpoint = "minimax/h3/image-to-video"
 description = "MiniMax H3 image-to-video. Animates a first-frame image; a second picture becomes the end frame. 5-15s clips from 480P up to 4K."
 
 [general]
+slot_scalar = ["target_audio_url", "end_image_url"]
 image_url_param = "image_url"
 end_image_param = "end_image_url"
 slots = ["end_image_url", "target_audio_url"]

@@ -6,6 +6,7 @@ endpoint = "fal-ai/chatterbox/text-to-speech"
 description = "Chatterbox \u00b7 fal-ai/chatterbox/text-to-speech on fal \u2014 speaks the Markdown file\u2019s words (line 1 onward) aloud and saves the sound file."
 
 [general]
+slot_scalar = ["audio_url"]
 prompt_param = "text"
 slots = ["audio_url"]
 

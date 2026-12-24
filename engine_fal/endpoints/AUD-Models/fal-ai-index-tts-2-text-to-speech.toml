@@ -7,6 +7,7 @@ description = "Index TTS 2.0 on fal \u2014 speaks the Markdown file\u2019s words
 
 # UNRENDERABLE: emotional_strengths
 [general]
+slot_scalar = ["emotional_audio_url"]
 image_url_param = "audio_url"
 slots = ["emotional_audio_url"]
 

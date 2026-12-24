@@ -11,6 +11,7 @@ currency = "USD"
 note = "fal list price: $0.08 per image ($1.00 ≈ 12 runs). 2K and 4K charged at 1.5x and 2x; 0.5K at 0.75x. Web search +$0.015; high thinking +$0.002."
 
 [general]
+slot_scalar = ["video_url", "audio_url", "pdf_url"]
 image_url_param = "image_urls"
 slots = ["video_url", "pdf_url", "audio_url"]
 

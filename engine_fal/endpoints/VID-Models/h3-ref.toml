@@ -6,6 +6,7 @@ endpoint = "minimax/h3/reference-to-video"
 description = "MiniMax H3 reference-to-video. Guides the clip with reference pictures, video clips and sounds taken from the prompt's links. 5-15s clips from 480P up to 4K."
 
 [general]
+slot_scalar = ["target_audio_url"]
 image_url_param = "reference_image_urls"
 slots = ["reference_video_urls", "reference_audio_urls", "target_audio_url"]
 duration_type = "seconds"

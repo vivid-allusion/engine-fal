@@ -11,6 +11,7 @@ currency = "USD"
 note = "$0.025/s at 480P, $0.04/s at 768P, $0.08/s at 1080P. Promotional 75%-off launch rates ($0.00625/$0.01/$0.02 per second) ran through 2026-09-14."
 
 [general]
+slot_scalar = ["target_audio_url"]
 duration_type = "seconds"
 duration_param_name = "duration"
 slots = ["target_audio_url"]

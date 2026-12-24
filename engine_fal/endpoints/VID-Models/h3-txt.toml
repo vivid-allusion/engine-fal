@@ -6,6 +6,7 @@ endpoint = "minimax/h3/text-to-video"
 description = "MiniMax H3 text-to-video. 5-15s clips from 480P up to 4K with fast, balanced or quality prompt expansion."
 
 [general]
+slot_scalar = ["target_audio_url"]
 slots = ["target_audio_url"]
 duration_type = "seconds"
 duration_param_name = "duration"
