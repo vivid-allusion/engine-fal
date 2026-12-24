@@ -164,7 +164,7 @@ def _input_schema(doc):
 def _param(key, shape, required):
     kind = shape.get("type")
     param = {"label": clean(shape.get("title")) or key, "type": {"integer": "integer", "number": "number", "boolean": "boolean"}.get(kind, "text")}
-    if not isinstance(shape.get("enum") or [], list):
+    if shape.get("enum") is not None and not isinstance(shape["enum"], list):
         raise TypeError("enum is not a list")
     if kind in ("integer", "number", "string") and shape.get("enum"):
         param["type"] = "select"
@@ -251,7 +251,7 @@ def _settings(doc, category):
     schema = _input_schema(doc)
     if schema is None:
         return None, ""
-    if not isinstance(schema.get("required") or [], list):
+    if schema.get("required") is not None and not isinstance(schema["required"], list):
         raise TypeError("required is not a list")
     required = set(schema.get("required") or [])
     props = schema["properties"]
