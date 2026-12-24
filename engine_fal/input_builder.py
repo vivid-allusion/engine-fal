@@ -99,7 +99,8 @@ class FalInputBuilder:
             return []
         param = self._input_props().get(key, {})
         param_type = param.get("type") if isinstance(param, dict) else None
-        if param_type == "array":
+        branches = {b.get("type") for b in param.get("anyOf") or [] if isinstance(b, dict)} if isinstance(param, dict) else set()
+        if param_type == "array" or "array" in branches:
             return urls
         if param_type == "string":
             if len(urls) > 1:

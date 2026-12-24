@@ -42,7 +42,7 @@ class LiveListError(Exception):
 
 
 def clean(text):
-    text = re.sub(r"[\x00-\x1f\x7f]+", " ", str(text or "")).replace("[", "").replace("]", "")
+    text = re.sub(r"[\x00-\x1f\x7f]+", " ", "" if text is None else str(text)).replace("[", "").replace("]", "")
     return " ".join(text.split())[:MAX_TEXT]
 
 
@@ -164,7 +164,7 @@ def _input_schema(doc):
 def _param(key, shape, required):
     kind = shape.get("type")
     param = {"label": clean(shape.get("title")) or key, "type": {"integer": "integer", "number": "number", "boolean": "boolean"}.get(kind, "text")}
-    if not isinstance(shape.get("enum", []), list):
+    if not isinstance(shape.get("enum") or [], list):
         raise TypeError("enum is not a list")
     if kind in ("integer", "number", "string") and shape.get("enum"):
         param["type"] = "select"
@@ -198,7 +198,8 @@ def _output_schema(doc):
 def _fal_order(schema):
     listed = schema.get("x-fal-order-properties")
     props = schema["properties"]
-    if isinstance(listed, list) and len(listed) == len(props) and set(listed) == set(props):
+    if (isinstance(listed, list) and all(isinstance(k, str) for k in listed)
+            and len(listed) == len(props) and set(listed) == set(props)):
         return listed
     return list(props)
 
@@ -250,7 +251,7 @@ def _settings(doc, category):
     schema = _input_schema(doc)
     if schema is None:
         return None, ""
-    if not isinstance(schema.get("required", []), list):
+    if not isinstance(schema.get("required") or [], list):
         raise TypeError("required is not a list")
     required = set(schema.get("required") or [])
     props = schema["properties"]

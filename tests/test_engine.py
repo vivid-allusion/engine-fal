@@ -1058,6 +1058,15 @@ class TestSchemaFetch:
         props = engine._parse_input_props(doc)
         assert props["fps"]["type"] == "integer"
 
+    def test_coerce_media_value_gives_a_list_for_a_list_or_nothing(self):
+        engine = Engine({"endpoint": "madeup-ai/p"}, "/tmp/out")
+        engine._input_props_cache = {
+            "image_urls": {"anyOf": [{"type": "array", "items": {"type": "string"}}, {"type": "null"}]},
+            "image_url": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+        }
+        assert engine._coerce_media_value("image_urls", ["https://a"]) == ["https://a"]
+        assert engine._coerce_media_value("image_url", ["https://a"]) == "https://a"
+
     def test_input_props_returns_empty_on_fetch_error(self):
         engine = Engine({"endpoint": "test/model"}, "/tmp/out")
         with patch.object(

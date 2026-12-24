@@ -360,3 +360,28 @@ def test_check_7_still_counts_another_key_on_a_known_model_and_a_missing_key_els
     assert count == 2, out
     assert "madeup-ai/plain: [general] differs in prompt_optional" in out
     assert "send_prompt" in out
+
+
+def odd_detail(props, **schema):
+    body = {"models": [{"endpoint_id": "madeup-ai/x", "metadata": {"category": "text-to-image"}, "openapi": {
+        "paths": {"/madeup-ai/x": {"post": {"requestBody": {"content": {"application/json": {"schema": {"$ref": "#/components/schemas/In"}}}}}}},
+        "components": {"schemas": {"In": {"type": "object", "properties": props, **schema}}}}}]}
+    return L.fetch_settings("madeup-ai/x", Getter((200, body)), now=NOW)
+
+
+@pytest.mark.parametrize("listed", [["prompt", ["steps"], "seed"], ["prompt", {"x": 1}, "seed"]])
+def test_an_order_list_that_holds_no_name_falls_back_to_properties(listed):
+    result = odd_detail({"prompt": S, "steps": {"type": "integer"}, "seed": {"type": "integer"}},
+                        required=["prompt"], **{"x-fal-order-properties": listed})
+    assert list(result["params"]) == ["steps", "seed"]
+
+
+def test_enum_null_and_required_null_count_as_none():
+    result = odd_detail({"prompt": S, "size": {"type": "string", "enum": None}}, required=None)
+    assert result["params"]["size"]["type"] == "text"
+    assert "options" not in result["params"]["size"]
+
+
+def test_an_option_whose_value_is_zero_is_labelled_0():
+    result = odd_detail({"prompt": S, "shift": {"type": "integer", "enum": [0, 1]}}, required=["prompt"])
+    assert result["params"]["shift"]["options"] == [{"value": 0, "label": "0"}, {"value": 1, "label": "1"}]
