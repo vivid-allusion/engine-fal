@@ -9,6 +9,7 @@ description = "PixVerse Sound Effects on fal — adds sound effects to the Markd
 image_url_param = "video_url"
 prompt_param = "prompt"
 prompt_optional = true
+empty_prompt = ""
 returns_video = true
 
 [params.original_sound_switch]
