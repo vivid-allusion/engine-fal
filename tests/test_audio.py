@@ -14,7 +14,7 @@ WAV = b"RIFF\x24\x00\x00\x00WAVEfmt " + b"\x00" * 24
 MP3 = b"ID3\x04\x00\x00\x00\x00\x00\x00" + b"\xff\xfb" + b"\x00" * 16
 
 
-def run(tmp_path, profile, reply, concurrency=1, words="Hello there.", clips=()):
+def run(tmp_path, profile, reply, concurrency=1, words="Hello there.", clips=(), props=None):
     fc = MagicMock()
     fc.subscribe.return_value = reply
     fc.submit.return_value.get.return_value = reply
@@ -22,9 +22,8 @@ def run(tmp_path, profile, reply, concurrency=1, words="Hello there.", clips=())
     item = InputFile(path=Path("/tmp/line.md"), prompt=words, reference_urls=list(clips))
     with patch.dict(os.environ, {"FAL_KEY": "test_key_0123456789abcdef"}), patch.dict(
         "sys.modules", {"fal_client": fc}
-    ):
+    ), patch.object(Engine, "_fetch_input_props", return_value=props or {}):
         engine = Engine(profile, tmp_path / "out")
-        engine._input_props_cache = {}
         results = engine.run([item])
     return results, fc, sorted((tmp_path / "out").glob("*.*"))
 
@@ -178,6 +177,11 @@ def test_vibevoice_sends_script_and_speakers(tmp_path, name):
     d = tomllib.loads((AUD / f"{name}.toml").read_text())
     (tmp_path / "a.wav").write_bytes(WAV)
     reply = {"audio": {"url": (tmp_path / "a.wav").as_uri(), "content_type": "audio/wav"}}
-    _, fc, _ = run(tmp_path, {"endpoint": d["endpoint"], **d["general"]}, reply)
+    schema = {
+        "script": {"type": "string"},
+        "speakers": {"type": "array", "items": {"type": "object"}},
+    }
+    results, fc, _ = run(tmp_path, {"endpoint": d["endpoint"], **d["general"]}, reply, props=schema)
+    assert [r.status for r in results] == ["ok"]
     sent = fc.subscribe.call_args.kwargs["arguments"]
     assert sent == {"script": "Hello there.", "speakers": [{"preset": "Frank [EN]"}]}
