@@ -171,3 +171,13 @@ def test_kling_saves_the_sound_and_never_the_video(tmp_path, concurrency):
     }
     _, _, files = run(tmp_path, {"endpoint": "fal-ai/kling-video/video-to-audio"}, reply, concurrency)
     assert [(f.suffix, f.read_bytes()) for f in files] == [(".mp3", MP3)]
+
+
+@pytest.mark.parametrize("name", ["fal-ai-vibevoice", "fal-ai-vibevoice-7b"])
+def test_vibevoice_sends_script_and_speakers(tmp_path, name):
+    d = tomllib.loads((AUD / f"{name}.toml").read_text())
+    (tmp_path / "a.wav").write_bytes(WAV)
+    reply = {"audio": {"url": (tmp_path / "a.wav").as_uri(), "content_type": "audio/wav"}}
+    _, fc, _ = run(tmp_path, {"endpoint": d["endpoint"], **d["general"]}, reply)
+    sent = fc.subscribe.call_args.kwargs["arguments"]
+    assert sent == {"script": "Hello there.", "speakers": [{"preset": "Frank [EN]"}]}

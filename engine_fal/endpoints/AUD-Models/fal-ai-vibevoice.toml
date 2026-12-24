@@ -8,6 +8,7 @@ description = "VibeVoice 1.5B on fal \u2014 speaks the Markdown file\u2019s word
 # UNRENDERABLE: speakers
 [general]
 prompt_param = "script"
+fixed_input = { speakers = [ { preset = "Frank [EN]" } ] }
 
 [params.enable_safety_checker]
 label = "Enable Safety Checker"
