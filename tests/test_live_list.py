@@ -184,3 +184,13 @@ def test_recordings_script_names_keys_and_the_known_exception(tmp_path):
     assert "zz_new_key" in out.stdout
     assert "fal-ai/flux-pro: refused by the rules, retired model: the known exception" in out.stdout
     assert "Words only" not in out.stdout
+
+
+def test_recordings_script_counts_a_left_out_default_as_the_same(tmp_path):
+    rec = tmp_path / "rec"
+    rec.mkdir()
+    several = load("settings_several")
+    several["models"][0]["endpoint_id"] = "fal-ai/flux/schnell"
+    (rec / "settings_several.json").write_text(json.dumps(several))
+    out = run_script(rec)
+    assert "fal-ai/flux/schnell:" not in out.stdout, out.stdout
