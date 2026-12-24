@@ -297,6 +297,10 @@ def in_doc(props, required):
     {"paths": {"/madeup-ai/x": {"post": {"requestBody": "x"}}}},
     in_doc({"prompt": S, "size": {"type": "string", "enum": 5}}, ["prompt"]),
     in_doc({"prompt": S}, 7),
+    in_doc({"prompt": S, "size": {"type": "string", "enum": "abc"}}, ["prompt"]),
+    in_doc({"prompt": S, "size": {"type": "string", "enum": {"a": 1}}}, ["prompt"]),
+    in_doc({"prompt": S}, "prompt"),
+    in_doc({"prompt": S}, {"prompt": 1}),
 ])
 def test_a_settings_document_of_an_odd_shape_gives_no_settings(doc):
     body = {"models": [{"endpoint_id": "madeup-ai/x", "metadata": {"category": "text-to-image"}, "openapi": doc}]}
