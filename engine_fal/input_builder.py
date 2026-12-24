@@ -298,17 +298,29 @@ class FalInputBuilder:
     def _shape_slot_value(self, key: str, urls: list[str], slot_scalar: set[str]):
         """Shape a named secondary-media slot.
 
-        String-valued slots (``slot_scalar`` in the profile, or a schema that
-        says ``string``) receive a single URL; every other named slot is an
-        array and receives the full list. Falls back to a list when neither the
-        profile nor the live schema says otherwise.
+        One-link slots (``slot_scalar`` in the profile, or a schema saying
+        ``string`` or "string or nothing") receive a plain string; every other
+        named slot is an array and receives the full list.
+
+        Raises:
+            EngineError: several URLs for a one-link slot — the extra media
+                must never be silently dropped.
         """
         if not urls:
             return []
-        if key in slot_scalar:
-            return urls[0]
         param = self._input_props().get(key, {})
-        param_type = param.get("type") if isinstance(param, dict) else None
-        if param_type == "string":
-            return urls[0]
-        return list(urls)
+        param = param if isinstance(param, dict) else {}
+        branches = {b.get("type") for b in param.get("anyOf") or [] if isinstance(b, dict)}
+        one_link = (
+            key in slot_scalar
+            or param.get("type") == "string"
+            or ("string" in branches and "array" not in branches)
+        )
+        if not one_link:
+            return list(urls)
+        if len(urls) > 1:
+            raise EngineError(
+                f"Slot '{key}' accepts a single media URL but {len(urls)} "
+                f"were provided — fix the markdown: {urls}"
+            )
+        return urls[0]

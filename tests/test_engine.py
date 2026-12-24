@@ -715,6 +715,33 @@ class TestBuildFalInput:
         payload = self._build(profile, item)
         assert payload["end_image_url"] == "https://x.com/last.jpg"
 
+    def test_string_or_nothing_slot_gets_one_link_and_array_or_nothing_stays_list(self):
+        sn = {"anyOf": [{"type": "string"}, {"type": "null"}]}
+        an = {"anyOf": [{"type": "array", "items": {"type": "string"}}, {"type": "null"}]}
+        item = InputFile(
+            path=Path("b.md"),
+            prompt="p",
+            references={"end": ["https://x.com/e.jpg"], "many": ["https://x.com/m.jpg"]},
+        )
+        payload = self._build({"endpoint": "test/model"}, item, schema={"end": sn, "many": an})
+        assert payload["end"] == "https://x.com/e.jpg"
+        assert payload["many"] == ["https://x.com/m.jpg"]
+
+    def test_one_link_slot_refuses_two_links(self):
+        sn = {"anyOf": [{"type": "string"}, {"type": "null"}]}
+        item = InputFile(
+            path=Path("b.md"),
+            prompt="p",
+            references={"end": ["https://x.com/a.jpg", "https://x.com/b.jpg"]},
+        )
+        for profile, schema in (
+            ({"endpoint": "test/model"}, {"end": sn}),
+            ({"endpoint": "test/model"}, {"end": {"type": "string"}}),
+            ({"endpoint": "test/model", "slot_scalar": ["end"]}, None),
+        ):
+            with pytest.raises(EngineError, match="'end'.*2"):
+                self._build(profile, item, schema=schema)
+
     def test_named_slots_and_image_url_param(self, tmp_path):
         with patch.dict("os.environ", {"FAL_KEY": "test_key"}):
             mock_fal_client = MagicMock()
