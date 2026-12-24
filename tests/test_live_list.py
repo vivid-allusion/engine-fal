@@ -94,12 +94,73 @@ def test_settings_of_a_video_model_whose_document_names_another_id():
     result, get = settings("settings_video", "madeup-ai/clip-maker")
     assert get.query(0) == {"endpoint_id": ["madeup-ai/clip-maker"], "expand": ["openapi-3.0"]}
     assert result["general"] == {"prompt_param": "prompt", "image_url_param": "image_url",
-                                 "slots": ["end_image_url"], "duration_param_name": "duration"}
+                                 "slots": ["end_image_url"], "slot_scalar": ["end_image_url"],
+                                 "duration_param_name": "duration"}
     p = result["params"]
     assert set(p) == {"duration", "num_frames", "guidance_scale", "aspect_ratio", "enable_safety_checker", "seed"}
     assert p["num_frames"] == {"label": "Frames", "type": "integer", "default": 64, "min": 16, "max": 128, "optional": True}
     assert [o["value"] for o in p["aspect_ratio"]["options"]] == ["16:9", "9:16", "1:1"]
     assert p["enable_safety_checker"]["default"] is True
+
+
+S = {"type": "string"}
+SN = {"anyOf": [{"type": "string"}, {"type": "null"}]}
+LS = {"type": "array", "items": {"type": "string"}}
+FILE = {"$ref": "#/components/schemas/File"}
+
+
+def made_up(category, props, required=(), output=None, order=None):
+    body = {"models": [{"endpoint_id": "madeup-ai/x", "metadata": {"category": category}, "openapi": {
+        "paths": {
+            "/madeup-ai/x": {"post": {"requestBody": {"content": {"application/json": {"schema": {"$ref": "#/components/schemas/In"}}}}}},
+            "/madeup-ai/x/requests/{request_id}": {"get": {"responses": {"200": {"content": {"application/json": {"schema": {"$ref": "#/components/schemas/Out"}}}}}}}},
+        "components": {"schemas": {
+            "In": {"type": "object", "properties": props, "required": list(required), "x-fal-order-properties": order or list(props)},
+            "Out": {"type": "object", "properties": output or {"video": FILE}},
+            "File": {"type": "object", "properties": {"url": S}}}}}}]}
+    return L.fetch_settings("madeup-ai/x", Getter((200, body)), now=NOW)["general"]
+
+
+@pytest.mark.parametrize("category, props, required, order, want", [
+    ("text-to-speech", {"prompt": S, "text": SN}, ["text"], None, {"prompt_param": "text"}),
+    ("text-to-image", {"text": S, "prompt": S}, ["prompt"], None, {"prompt_param": "prompt"}),
+    ("text-to-image", {"style_prompt": SN, "scene_prompt": S}, ["scene_prompt"], None, {"prompt_param": "scene_prompt"}),
+    ("text-to-image", {"style_prompt": SN, "scene_prompt": SN}, [], ["scene_prompt", "style_prompt"], {"prompt_param": "scene_prompt", "prompt_optional": True}),
+    ("text-to-image", {"style_prompt": SN, "scene_prompt": SN}, [], ["scene_prompt"], {"prompt_param": "style_prompt", "prompt_optional": True}),
+    ("text-to-speech", {"style_prompt": SN, "script": S}, ["script"], None, {"prompt_param": "script"}),
+    ("text-to-audio", {"title": S, "lyrics": S}, ["title", "lyrics"], None, {"send_prompt": False, "prompt_optional": True}),
+    ("audio-to-audio", {"audio_url": S, "voice": S}, ["audio_url", "voice"], None,
+     {"send_prompt": False, "prompt_optional": True, "image_url_param": "audio_url"}),
+    ("text-to-image", {"mode_prompt": {"type": "string", "enum": ["a"]}, "negative_prompt": S}, [], None, {"send_prompt": False, "prompt_optional": True}),
+    ("text-to-image", {"prompt": S}, [], None, {"prompt_param": "prompt"}),
+    ("text-to-image", {"prompt": SN}, [], None, {"prompt_param": "prompt", "prompt_optional": True}),
+])
+def test_the_words_go_where_the_rules_say(category, props, required, order, want):
+    assert made_up(category, props, required, order=order) == want
+
+
+@pytest.mark.parametrize("category, props, required, want", [
+    ("text-to-speech", {"text": S, "voice_sample_url": SN}, ["text"],
+     {"prompt_param": "text", "slots": ["voice_sample_url"], "slot_scalar": ["voice_sample_url"]}),
+    ("image-to-video", {"prompt": S, "target_audio_url": S, "image_url": S, "reference_image_urls": LS}, ["prompt", "target_audio_url", "image_url"],
+     {"prompt_param": "prompt", "image_url_param": "image_url", "slots": ["target_audio_url", "reference_image_urls"], "slot_scalar": ["target_audio_url"]}),
+    ("speech-to-speech", {"reference_image_url": S, "source_audio_url": SN}, [],
+     {"send_prompt": False, "prompt_optional": True, "image_url_param": "source_audio_url", "slots": ["reference_image_url"], "slot_scalar": ["reference_image_url"]}),
+    ("audio-to-video", {"prompt": S, "audio_url": S, "image_url": SN}, ["prompt", "audio_url"],
+     {"prompt_param": "prompt", "image_url_param": "image_url", "slots": ["audio_url"], "slot_scalar": ["audio_url"]}),
+    ("image-to-image", {"prompt": S, "image_urls": LS}, ["prompt", "image_urls"], {"prompt_param": "prompt", "image_url_param": "image_urls"}),
+])
+def test_the_references_go_where_the_rules_say(category, props, required, want):
+    assert made_up(category, props, required) == want
+
+
+@pytest.mark.parametrize("output, want", [
+    ({"videos": {"type": "array", "items": FILE}}, True),
+    ({"video": {"type": "array", "items": FILE}}, True),
+    ({"video": FILE}, None),
+])
+def test_a_result_with_several_videos_is_marked(output, want):
+    assert made_up("text-to-video", {"prompt": S}, ["prompt"], output).get("returns_video") is want
 
 
 def test_settings_of_a_speech_model_take_text_as_the_words():
@@ -182,7 +243,7 @@ def test_recordings_script_names_keys_and_the_known_exception(tmp_path):
     out = run_script(rec)
     assert out.returncode == 1
     assert "zz_new_key" in out.stdout
-    assert "fal-ai/flux-pro: refused by the rules, retired model: the known exception" in out.stdout
+    assert "fal-ai/flux-pro: refused by the rules, retired model: a known kind" in out.stdout
     assert "Words only" not in out.stdout
 
 

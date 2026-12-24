@@ -31,7 +31,6 @@ KIND_TABLE = {
 ID_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*(/[A-Za-z0-9][A-Za-z0-9._-]*)+")
 NAME_PATTERN = re.compile(r"[A-Za-z0-9_]+")
 MAX_TEXT = 300
-PROMPT_KEYS = ("prompt", "text")
 MAIN_MEDIA_ORDER = ("image_url", "image_urls", "video_url", "audio_url")
 SIMPLE_TYPES = ("integer", "number", "boolean", "string")
 
@@ -176,26 +175,88 @@ def _param(key, shape, required):
     return param
 
 
-def _settings(doc):
+def _output_schema(doc):
+    for operations in (doc.get("paths") or {}).values():
+        get = operations.get("get") if isinstance(operations, dict) else None
+        if not isinstance(get, dict):
+            continue
+        for content in (((get.get("responses") or {}).get("200") or {}).get("content") or {}).values():
+            schema = _lookup(((content or {}).get("schema") or {}).get("$ref"), doc)
+            if isinstance(schema, dict) and isinstance(schema.get("properties"), dict):
+                return schema
+    return None
+
+
+def _fal_order(schema):
+    listed = schema.get("x-fal-order-properties")
+    props = schema["properties"]
+    if isinstance(listed, list) and len(listed) == len(props) and set(listed) == set(props):
+        return listed
+    return list(props)
+
+
+def _nullable(node):
+    return any(isinstance(b, dict) and b.get("type") == "null" for b in node.get("anyOf") or [])
+
+
+def _words_input(props, order, required, category, doc, media):
+    """Which input gets the user's words, or None."""
+    def text(key):
+        return _resolve(props.get(key), doc).get("type") == "string"
+
+    def free(key):
+        return key in props and text(key) and not _resolve(props[key], doc).get("enum") and NAME_PATTERN.fullmatch(str(key))
+
+    def prompt_like(key):
+        return key.endswith("_prompt") and not key.startswith("negative") and free(key)
+
+    names = ("text", "prompt") if category == "text-to-speech" else ("prompt", "text")
+    found = next((k for k in names if text(k)), None)
+    found = found or next((k for k in order if k in required and prompt_like(k)), None)
+    if found is None and str(category).startswith("text-to-"):
+        plain = [k for k in order if k in required and free(k) and k not in media]
+        found = plain[0] if len(plain) == 1 else None
+    return found or next((k for k in order if prompt_like(k)), None)
+
+
+def _main_media(media, required, category):
+    kind = str(category).split("-to-")[0] if "-to-" in str(category) else None
+    kind = {"speech": "audio", "text": None}.get(kind, kind)
+
+    def fit(among):
+        found = next((k for k in (f"{kind}_url", f"{kind}_urls") if k in among), None) if kind else None
+        return found or next((k for k in among if kind and kind in k), None)
+
+    if category == "audio-to-video":
+        picture = next((k for k in ("image_url", "image_urls") if k in media), None) or next((k for k in media if "image" in k), None)
+        if picture:
+            return picture
+    needed = [k for k in media if k in required]
+    if needed:
+        return fit(needed) or next((k for k in MAIN_MEDIA_ORDER if k in needed), needed[0])
+    return fit(media) or next((k for k in ("image_url", "image_urls") if k in media), None)
+
+
+def _settings(doc, category):
     """(params, general) by the rules, or the name of a required input no rule maps."""
     schema = _input_schema(doc)
     if schema is None:
         return None, ""
     required = set(schema.get("required") or [])
     props = schema["properties"]
-    prompt = next((k for k in PROMPT_KEYS if _resolve(props.get(k), doc).get("type") == "string"), None)
-    params, media, general = {}, [], {}
-    for key, node in props.items():
-        shape = _resolve(node, doc)
+    order = _fal_order(schema)
+    media = [k for k in order if NAME_PATTERN.fullmatch(str(k)) and _is_media(k, _resolve(props[k], doc))]
+    prompt = _words_input(props, order, required, category, doc, media)
+    params, general = {}, {}
+    for key in order:
+        shape = _resolve(props[key], doc)
         if not NAME_PATTERN.fullmatch(str(key)):
             if key in required:
                 return None, clean(key)
             continue
-        if key == prompt:
+        if key == prompt or key in media:
             continue
-        if _is_media(key, shape):
-            media.append(key)
-        elif shape.get("type") in SIMPLE_TYPES:
+        if shape.get("type") in SIMPLE_TYPES:
             params[key] = _param(key, shape, key in required)
         elif key in required:
             return None, key
@@ -203,13 +264,20 @@ def _settings(doc):
         general.update(send_prompt=False, prompt_optional=True)
     else:
         general["prompt_param"] = prompt
-        if prompt not in required:
+        if prompt not in required and _nullable(props[prompt]):
             general["prompt_optional"] = True
-    if media:
-        main = next((k for k in media if k in required), None) or next((k for k in MAIN_MEDIA_ORDER if k in media), media[0])
+    main = _main_media(media, required, category)
+    if main:
         general["image_url_param"] = main
-        if len(media) > 1:
-            general["slots"] = [k for k in media if k != main]
+    slots = [k for k in media if k != main]
+    if slots:
+        general["slots"] = slots
+        scalar = [k for k in slots if _resolve(props[k], doc).get("type") == "string"]
+        if scalar:
+            general["slot_scalar"] = scalar
+    output = _output_schema(doc)
+    if output and ("videos" in output["properties"] or _resolve(output["properties"].get("video"), doc).get("type") == "array"):
+        general["returns_video"] = True
     if "duration" in params:
         general["duration_param_name"] = "duration"
     return (params, general), None
@@ -231,7 +299,7 @@ def fetch_settings(endpoint, get, now=None):
     doc = entry.get("openapi")
     if not isinstance(doc, dict) or "error" in doc:
         return f"fal could not give the settings of {endpoint}."
-    found, unmapped = _settings(doc)
+    found, unmapped = _settings(doc, (entry.get("metadata") or {}).get("category"))
     if found is None:
         if unmapped:
             return f"{endpoint} needs the input {unmapped}, which Helmer cannot fill in."

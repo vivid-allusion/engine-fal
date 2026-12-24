@@ -187,7 +187,9 @@
         "model_url": "https://example.invalid/model",
         "date": "2026-11-02T10:00:00.000Z",
         "highlighted": false,
-        "pinned": false
+        "pinned": false,
+        "kind": "inference",
+        "license_type": "commercial"
       },
       "retires_at": null,
       "replacement": null,

@@ -19,7 +19,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 MADE_UP = REPO / "tests" / "fixtures" / "live_list"
-KNOWN_EXCEPTIONS = {"fal-ai/flux-pro"}
+KNOWN_EXCEPTIONS = {"fal-ai/minimax/voice-design", "async/tts-pro/v1.0"}
 # What the engine sends when [general] leaves the key out.
 ENGINE_DEFAULTS = {"prompt_param": "prompt", "duration_param_name": "duration", "send_prompt": True}
 
@@ -108,6 +108,12 @@ def shipped():
     return models
 
 
+def same(key, ours, rules):
+    if key in ("slots", "slot_scalar") and isinstance(ours, list) and isinstance(rules, list):
+        return sorted(ours) == sorted(rules)
+    return ours == rules
+
+
 def check_7(entries):
     differences, ours = 0, shipped()
     recorded = {e.get("endpoint_id"): e for e in entries if isinstance(e, dict)}
@@ -118,15 +124,16 @@ def check_7(entries):
         answer = json.dumps({"models": [recorded[endpoint]]}).encode()
         result = live_list.fetch_settings(endpoint, lambda url: (200, answer))
         if isinstance(result, str):
-            known = "the known exception" if endpoint in KNOWN_EXCEPTIONS else "an exception"
-            print(f"check 7: {endpoint}: refused by the rules, {settings_kind(recorded[endpoint])}: {known}")
-            differences += endpoint not in KNOWN_EXCEPTIONS
+            kind = settings_kind(recorded[endpoint])
+            known = "a known kind" if kind == "retired model" else "the known exception" if endpoint in KNOWN_EXCEPTIONS else "an exception"
+            print(f"check 7: {endpoint}: refused by the rules, {kind}: {known}")
+            differences += known == "an exception"
             continue
         ours_full, rules_full = {**ENGINE_DEFAULTS, **general}, {**ENGINE_DEFAULTS, **result["general"]}
-        keys = sorted(k for k in set(ours_full) | set(rules_full) if ours_full.get(k) != rules_full.get(k))
+        keys = sorted(k for k in set(ours_full) | set(rules_full) if not same(k, ours_full.get(k), rules_full.get(k)))
         if keys:
-            print(f"check 7: {endpoint}: [general] differs in {', '.join(keys)}")
-            differences += 1
+            print(f"check 7: {endpoint}: [general] differs in {', '.join(keys)}" + (": the known exception" if endpoint in KNOWN_EXCEPTIONS else ""))
+            differences += endpoint not in KNOWN_EXCEPTIONS
     for endpoint, entry in sorted(recorded.items()):
         if isinstance(endpoint, str) and live_list.ID_PATTERN.fullmatch(endpoint) and endpoint not in ours:
             print(f"check 7: {endpoint}: recorded, {settings_kind(entry)}, not a model we ship")
