@@ -67,9 +67,18 @@ options = [
 
 [params.aspect_ratio]
 label = "Aspect Ratio"
-type = "text"
+type = "select"
 default = "auto"
 optional = true
+options = [
+  { value = "auto", label = "auto · Model decides" },
+  { value = "21:9", label = "21:9 · Ultrawide" },
+  { value = "16:9", label = "16:9 · Landscape" },
+  { value = "4:3",  label = "4:3 · Classic" },
+  { value = "1:1",  label = "1:1 · Square" },
+  { value = "3:4",  label = "3:4 · Portrait" },
+  { value = "9:16", label = "9:16 · Vertical" },
+]
 
 [params.generate_audio]
 label = "Generate Audio"

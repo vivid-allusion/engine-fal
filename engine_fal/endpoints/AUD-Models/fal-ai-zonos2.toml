@@ -77,9 +77,21 @@ description = "True = closer voice match; False = more expressive."
 
 [params.language]
 label = "Language"
-type = "text"
+type = "select"
 default = "en_us"
 optional = true
+options = [
+  { value = "en_us", label = "en_us · English (US)" },
+  { value = "en_gb", label = "en_gb · English (UK)" },
+  { value = "fr_fr", label = "fr_fr · French" },
+  { value = "de", label = "de · German" },
+  { value = "es", label = "es · Spanish" },
+  { value = "it", label = "it · Italian" },
+  { value = "pt_br", label = "pt_br · Portuguese (Brazil)" },
+  { value = "ja", label = "ja · Japanese" },
+  { value = "cmn", label = "cmn · Mandarin" },
+  { value = "ko", label = "ko · Korean" },
+]
 description = "Text-normalization language code. Supported: en_us, en_gb, fr_fr, de, es, it, pt_br, ja, cmn, ko. Unsupported codes skip normalization."
 
 [params.temperature]

@@ -1,5 +1,6 @@
 # Session History
 
+- 2026-12-24 — Fixed-value settings are lists to pick from: `prompt_expansion_mode` (h3-img/-txt/-ref, h3-max-turbo-img/-txt), seedance-2.5-img `aspect_ratio` and zonos2 `language` changed from `text` to `select` with their options; defaults kept.
 - 2026-10-26 — Gold parity: live schema gate + catalog swept to zero drift
   - **New gate** `scripts/check_schema_sync.py` — the fal twin of the gold
     engine's checker, key-free (the models API publishes each endpoint's queue

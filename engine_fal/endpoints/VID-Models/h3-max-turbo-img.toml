@@ -38,9 +38,13 @@ options = [
 
 [params.prompt_expansion_mode]
 label = "Prompt Expansion"
-type = "text"
+type = "select"
 default = "balanced"
-note = "Documented values: disabled, balanced, quality."
+options = [
+  { value = "disabled", label = "disabled · No rewriting" },
+  { value = "balanced", label = "balanced · Picked per request" },
+  { value = "quality", label = "quality · Up to ~30s, richer prompt" },
+]
 
 [params.enable_safety_checker]
 label = "Safety Checker"
