@@ -51,7 +51,7 @@ The rules, hard:
    not in the live schema; no slot may point at a key the server does not
    accept. The 2026-10-26 sweep removed `aspect_ratio`/`resolution` from
    flux-pro, flux-schnell, recraft-v3, sdxl and ideogram-v2, `duration` from
-   ltx-video and minimax-video, and the `image_url` start-frame keys from the
+   ltx-video, and the `image_url` start-frame keys from the
    two prompt-only video endpoints — all of them had been sent to endpoints
    that never accepted them.
 3. **Options and ranges mirror the server exactly.** `select` options equal

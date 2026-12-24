@@ -1,6 +1,6 @@
 # Nano Banana 2.1 Edit — 9:16 Vertical
 platform: fal
-endpoint: fal-ai/nano-banana-2.1/edit
+endpoint: google/nano-banana-2.1/edit
 media_type: image
 concurrency: 2
 image_url_param: image_urls

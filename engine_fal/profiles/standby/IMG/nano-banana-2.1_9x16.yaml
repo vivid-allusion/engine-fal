@@ -1,6 +1,6 @@
 # Nano Banana 2.1 — 9:16 Vertical
 platform: fal
-endpoint: fal-ai/nano-banana-2.1
+endpoint: google/nano-banana-2.1
 media_type: image
 concurrency: 2
 parameters:

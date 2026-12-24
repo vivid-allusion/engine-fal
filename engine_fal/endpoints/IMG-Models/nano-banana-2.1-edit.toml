@@ -2,7 +2,7 @@ id = "nano-banana-2.1-edit"
 label = "Nano Banana 2.1 · Edit"
 category = "IMG"
 platform = "fal"
-endpoint = "fal-ai/nano-banana-2.1/edit"
+endpoint = "google/nano-banana-2.1/edit"
 description = "Nano Banana 2.1 image editing on fal — transform one or more reference images from a prompt, with optional video/PDF context. Accepts multiple image URLs; requires at least the prompt."
 
 [pricing]

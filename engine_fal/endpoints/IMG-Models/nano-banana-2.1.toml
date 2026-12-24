@@ -2,7 +2,7 @@ id = "nano-banana-2.1"
 label = "Nano Banana 2.1"
 category = "IMG"
 platform = "fal"
-endpoint = "fal-ai/nano-banana-2.1"
+endpoint = "google/nano-banana-2.1"
 description = "Google's Nano Banana 2.1 text-to-image model on fal — generation with polished visual design, stronger subject consistency and improved text and infographic accuracy. Supports 1K–4K output, extreme aspect ratios and web-search grounding."
 
 [pricing]
