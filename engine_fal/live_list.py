@@ -50,7 +50,7 @@ def _read(get, query):
     url = MODELS_URL + "?" + urllib.parse.urlencode(query)
     try:
         status, body = get(url)
-    except OSError as exc:
+    except Exception as exc:
         raise LiveListError(f"fal could not be reached ({type(exc).__name__}).") from exc
     if status == 404:
         return None
@@ -96,7 +96,7 @@ def fetch_list(get, now=None):
             if not isinstance(entry, dict) or not isinstance(entry.get("metadata"), dict):
                 continue
             endpoint, meta = entry.get("endpoint_id"), entry["metadata"]
-            kind = KIND_TABLE.get(meta.get("category"))
+            kind = KIND_TABLE.get(meta.get("category")) if isinstance(meta.get("category"), str) else None
             if not kind or not isinstance(endpoint, str) or not ID_PATTERN.fullmatch(endpoint):
                 continue
             if endpoint in seen or _retired(entry, now):
@@ -112,6 +112,8 @@ def fetch_list(get, now=None):
             })
         cursor = page.get("next_cursor")
         if page.get("has_more") is not True or not cursor:
+            if not rows:
+                raise LiveListError("fal listed no image, video or audio model.")
             return rows
         query = {"limit": PAGE_LIMIT, "sort": "recent", "cursor": cursor}
     raise LiveListError(f"fal's list did not end within {MAX_LIST_REQUESTS} requests.")
@@ -135,7 +137,7 @@ def _resolve(node, doc, depth=0):
     for branch in node.get("anyOf") or []:
         shape = _resolve(branch, doc, depth + 1)
         if shape.get("type") in SIMPLE_TYPES or shape.get("type") == "array":
-            return {**{k: node[k] for k in ("default", "title") if k in node}, **shape}
+            return {**{k: node[k] for k in ("default", "title", "description") if k in node}, **shape}
     return {}
 
 
@@ -170,6 +172,8 @@ def _param(key, shape, required):
     for ours, theirs in (("min", "minimum"), ("max", "maximum")):
         if theirs in shape:
             param[ours] = shape[theirs]
+    if clean(shape.get("description")):
+        param["description"] = clean(shape.get("description"))
     if not required:
         param["optional"] = True
     return param
@@ -301,7 +305,11 @@ def fetch_settings(endpoint, get, now=None):
     doc = entry.get("openapi")
     if not isinstance(doc, dict) or "error" in doc:
         return f"fal could not give the settings of {endpoint}."
-    found, unmapped = _settings(doc, (entry.get("metadata") or {}).get("category"))
+    meta = entry.get("metadata") if isinstance(entry.get("metadata"), dict) else {}
+    try:
+        found, unmapped = _settings(doc, meta.get("category"))
+    except (AttributeError, TypeError):
+        found, unmapped = None, None
     if found is None:
         if unmapped:
             return f"{endpoint} needs the input {unmapped}, which Helmer cannot fill in."

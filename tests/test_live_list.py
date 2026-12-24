@@ -2,6 +2,7 @@
 
 import copy
 import datetime as dt
+import http.client
 import json
 import shutil
 import subprocess
@@ -257,3 +258,59 @@ def test_recordings_script_counts_a_left_out_default_as_the_same(tmp_path):
     (rec / "settings_several.json").write_text(json.dumps(several))
     out = run_script(rec)
     assert "fal-ai/flux/schnell:" not in out.stdout, out.stdout
+
+
+@pytest.mark.parametrize("error", [http.client.IncompleteRead(b"{", 9), ValueError("made up"), RuntimeError("made up")])
+def test_any_error_of_the_web_read_raises_live_list_error(error):
+    def get(url):
+        raise error
+    with pytest.raises(L.LiveListError):
+        L.fetch_list(get, now=NOW)
+    with pytest.raises(L.LiveListError):
+        L.fetch_settings("madeup-ai/x", get, now=NOW)
+
+
+@pytest.mark.parametrize("odd", [{"category": ["text-to-image"]}, {"category": {"a": 1}}])
+def test_a_list_entry_of_an_odd_shape_is_left_out(odd):
+    body = {"models": [{"endpoint_id": "madeup-ai/odd", "metadata": odd},
+                       {"endpoint_id": "madeup-ai/good", "metadata": {"category": "text-to-image"}}]}
+    assert [r["id"] for r in L.fetch_list(Getter((200, body)), now=NOW)] == ["madeup-ai/good"]
+
+
+@pytest.mark.parametrize("answers", [
+    [(200, {"models": []})],
+    [(200, {"models": [{"endpoint_id": "madeup-ai/words", "metadata": {"category": "text-to-text"}}], "has_more": True, "next_cursor": "c"}),
+     (200, {"models": []})],
+])
+def test_a_list_with_nothing_kept_raises(answers):
+    with pytest.raises(L.LiveListError):
+        L.fetch_list(Getter(*answers), now=NOW)
+
+
+def in_doc(props, required):
+    return {"paths": {"/madeup-ai/x": {"post": {"requestBody": {"content": {"application/json": {"schema": {"$ref": "#/components/schemas/In"}}}}}}},
+            "components": {"schemas": {"In": {"type": "object", "properties": props, "required": required}}}}
+
+
+@pytest.mark.parametrize("doc", [
+    {"paths": [1, 2]},
+    {"paths": {"/madeup-ai/x": {"post": {"requestBody": "x"}}}},
+    in_doc({"prompt": S, "size": {"type": "string", "enum": 5}}, ["prompt"]),
+    in_doc({"prompt": S}, 7),
+])
+def test_a_settings_document_of_an_odd_shape_gives_no_settings(doc):
+    body = {"models": [{"endpoint_id": "madeup-ai/x", "metadata": {"category": "text-to-image"}, "openapi": doc}]}
+    assert L.fetch_settings("madeup-ai/x", Getter((200, body)), now=NOW) == "fal gave no settings for madeup-ai/x."
+
+
+def test_a_setting_keeps_its_description_cleaned():
+    props = {"prompt": S,
+             "steps": {"type": "integer", "title": "Steps", "description": "How\nmany [steps]\x07 to  take."},
+             "seed": {"type": "integer", "title": "Seed"},
+             "blank": {"type": "integer", "description": " \n "},
+             "long": {"type": "string", "description": "Word " * 100}}
+    body = {"models": [{"endpoint_id": "madeup-ai/x", "metadata": {"category": "text-to-image"}, "openapi": in_doc(props, ["prompt"])}]}
+    p = L.fetch_settings("madeup-ai/x", Getter((200, body)), now=NOW)["params"]
+    assert p["steps"] == {"label": "Steps", "type": "integer", "description": "How many steps to take.", "optional": True}
+    assert "description" not in p["seed"] and "description" not in p["blank"]
+    assert p["long"]["description"] == ("Word " * 100)[:L.MAX_TEXT]
