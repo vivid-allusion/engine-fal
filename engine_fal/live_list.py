@@ -317,6 +317,6 @@ def fetch_settings(endpoint, get, now=None):
         found, unmapped = None, None
     if found is None:
         if unmapped:
-            return f"{endpoint} needs the input {unmapped}, which Helmer cannot fill in."
+            return f"{endpoint} needs the input {unmapped}, which this engine cannot fill in."
         return f"fal gave no settings for {endpoint}."
     return {"params": found[0], "general": found[1]}
