@@ -156,7 +156,8 @@ class TestEngineRun:
                     tmp_path,
                     on_progress=progress_calls.append,
                 )
-                engine.run([InputFile(path=Path("b.md"), prompt="test")])
+                with patch("engine_fal.output_handler._download"):
+                    engine.run([InputFile(path=Path("b.md"), prompt="test")])
 
             assert len(progress_calls) >= 1
             first = progress_calls[0]
