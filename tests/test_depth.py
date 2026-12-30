@@ -17,11 +17,13 @@ DEPTH = ROOT / "engine_fal/endpoints/DEPTH-Models"
 IMG = ROOT / "engine_fal/endpoints/IMG-Models"
 ENDPOINTS = {
     "fal-ai/image-preprocessors/depth-anything/v2",
+    "fal-ai/image-preprocessors/midas",
     "fal-ai/image-preprocessors/zoe",
     "fal-ai/imageutils/depth",
     "fal-ai/imageutils/marigold-depth",
     "fal-ai/marigold-v2",
     "speridlabs/iris-z",
+    "speridlabs/iris-z/small",
 }
 PIC = "https://example.com/street.png"
 
@@ -109,3 +111,8 @@ def test_schema_gate_lets_a_depth_model_drop_non_depth_kinds(tmp_path):
 def test_schema_gate_still_wants_the_full_enum_elsewhere(tmp_path):
     errors = check_toml(_toml(tmp_path, "IMG"), extract_input(_marigold_schema()))
     assert any("prediction_type" in e for e in errors)
+
+
+def test_midas_preprocessor_saves_the_depth_map_not_the_normal_map():
+    reply = {"depth_map": {"url": "https://x/d.png"}, "normal_map": {"url": "https://x/n.png"}}
+    assert Engine({}, Path("."))._normalize_result(reply, "image") == ["https://x/d.png"]

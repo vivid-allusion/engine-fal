@@ -1,0 +1,30 @@
+id = "midas-preprocessor"
+label = "MiDaS Preprocessor · Depth Map"
+category = "DEPTH"
+platform = "fal"
+endpoint = "fal-ai/image-preprocessors/midas"
+description = "MiDaS preprocessor on fal — turns one picture into a depth map (fal also sends a normal map, which is not saved). The model takes no prompt; line 1 of the Markdown file is only a note."
+
+[pricing]
+base_cost = 0.0
+currency = "USD"
+note = "fal list price: $0 per compute second."
+
+[general]
+prompt_optional = true
+image_url_param = "image_url"
+send_prompt = false
+
+[params.a]
+label = "A"
+type = "number"
+default = 6.283185307179586
+optional = true
+description = "A parameter for the MiDaS detector"
+
+[params.background_threshold]
+label = "Background Threshold"
+type = "number"
+default = 0.1
+optional = true
+description = "Background threshold for the MiDaS detector"

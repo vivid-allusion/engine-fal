@@ -189,6 +189,8 @@ class FalOutputHandler:
                 return [img["url"] for img in result["images"]]
             if "image" in result:
                 return [result["image"]["url"]]
+            if "depth_map" in result:  # the MiDaS preprocessor's normal_map is never saved
+                return [result["depth_map"]["url"]]
             if "video" in result:
                 return [result["video"]["url"]]
             if "url" in result:
